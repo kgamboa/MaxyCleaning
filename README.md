@@ -53,3 +53,6 @@ Cookies: Analytics usa cookies. En EE. UU. no se exige banner, pero conviene ten
 
 ## Redes sociales
 En `index.html`, bloque `window.SOCIAL`, pega las URL completas de cada perfil; los que estén vacíos no se muestran. Los perfiles se muestran en el pie de página y se agregan a los datos estructurados (`sameAs`). `whatsapp` (solo dígitos con código de país) y `messenger` agregan un botón de chat en Contacto. El pie también tiene botones para compartir la página (Facebook, WhatsApp, copiar enlace).
+
+## Páginas por servicio
+`pages/*.html` (Airbnb, apartamentos, posconstrucción) se generan con `node scripts/build-pages.mjs`, que también actualiza `sitemap.xml` y toma el ID de GA4 de `index.html`. Vuelve a correrlo si cambias el texto del script o el ID de Analytics. `server.js` las sirve en `/airbnb-cleaning-naperville-il`, etc. Guía de la ficha de Google: `docs/google-business-profile.md`.
