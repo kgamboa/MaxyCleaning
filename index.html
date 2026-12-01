@@ -251,7 +251,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 @keyframes sp{to{transform:translateY(-26px) scale(.2) rotate(90deg);opacity:0}}
 
 /* form honeypot */
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hpot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* payments */
 .pay{background:var(--bg)}
 .paygrid{display:grid;grid-template-columns:minmax(0,640px);justify-content:center;gap:28px;margin-top:40px}
@@ -498,7 +498,7 @@ footer a:hover{color:#fff;text-decoration:underline}
    <div class="f"><label for="ct"><span>City</span></label><input id="ct" type="text" required autocomplete="address-level2" placeholder="e.g. Naperville"></div>
    <div class="f"><label for="dt"><span>Tell us about your space</span></label><textarea id="dt" rows="3" placeholder="Approximate size, desired frequency, anything important…"></textarea></div>
    <div id="sum" aria-live="polite"></div>
-   <div class="hp" aria-hidden="true"><input id="hp" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+   <div class="hpot" aria-hidden="true"><input id="hp" type="text" name="website" tabindex="-1" autocomplete="off"></div>
    <button class="btn dark" type="submit">Send request</button>
    <p class="note">We will contact you soon. Prefer to talk? Call (630) 345-8034.</p>
    <p id="fstat" role="status" aria-live="polite" class="note"></p>
