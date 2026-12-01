@@ -38,3 +38,18 @@ DATABASE_URL=postgres://... npm start    # http://localhost:3000
 6. Después, conecta Search Console en el panel de SEO ("Conectar Google Search Console").
 
 `/robots.txt`, `/sitemap.xml` y `/llms.txt` los sirve `server.js` (probado localmente); en Railway funcionan igual porque corre el mismo servidor. Las palabras clave están en `docs/seo-keywords.md`.
+
+## Google Analytics 4
+1. En https://analytics.google.com: **Administrar → Crear → Propiedad** (nombre "Maxy Cleaning", zona horaria America/Chicago, moneda USD).
+2. **Flujo de datos → Web** con la URL `https://maxycleaningil.com`. Copia el **ID de medición** (`G-XXXXXXXXXX`).
+3. En `index.html`, bloque `window.ANALYTICS`, reemplaza `G-XXXXXXXXXX` por el ID (o pásaselo a Claude). Mientras sea el de relleno no se carga nada de Google.
+4. **Administrar → Eventos**: marca `generate_lead` como **evento clave** (formulario enviado). Opcional: `click_phone`, `click_chat`, `click_zelle_copy`.
+5. **Administrar → Vinculación de productos → Search Console** para ver las búsquedas de Google junto a las visitas (requiere tener Search Console verificado).
+6. Comprueba en **Informes → Tiempo real** abriendo el sitio.
+
+Eventos que manda el sitio: `generate_lead` (formulario, con método `form` o `mailto`), `click_phone`, `click_email`, `click_chat` (WhatsApp/Messenger), `click_zelle_copy`, `click_social`, `share`, `language_change`.
+
+Cookies: Analytics usa cookies. En EE. UU. no se exige banner, pero conviene tener una política de privacidad. Si se atiende a visitantes de la Unión Europea habría que agregar aviso de consentimiento.
+
+## Redes sociales
+En `index.html`, bloque `window.SOCIAL`, pega las URL completas de cada perfil; los que estén vacíos no se muestran. Los perfiles se muestran en el pie de página y se agregan a los datos estructurados (`sameAs`). `whatsapp` (solo dígitos con código de país) y `messenger` agregan un botón de chat en Contacto. El pie también tiene botones para compartir la página (Facebook, WhatsApp, copiar enlace).
