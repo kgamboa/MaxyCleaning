@@ -27,3 +27,14 @@ npm install
 DATABASE_URL=postgres://... npm test     # prueba con servidores falsos de correo y WhatsApp
 DATABASE_URL=postgres://... npm start    # http://localhost:3000
 ```
+
+## Google Search Console
+1. Entra a https://search.google.com/search-console con la cuenta de Google del negocio y elige **Agregar propiedad**.
+2. Tipo **Prefijo de URL**: `https://maxycleaningil.com/` (es el que verifica con una etiqueta en la página).
+3. Método **Etiqueta HTML**: copia el valor de `content="..."` y reemplaza `REEMPLAZAR_CON_TOKEN_DE_GOOGLE` en la etiqueta `google-site-verification` de `index.html` (o pásaselo a Claude). Publica el cambio y pulsa **Verificar**.
+   - Alternativa sin tocar el código: tipo **Dominio** y verificar con un registro DNS TXT en el proveedor del dominio.
+4. En **Sitemaps** envía `sitemap.xml`. Ya existe y `robots.txt` lo declara.
+5. En **Inspección de URL** pega `https://maxycleaningil.com/` y pulsa **Solicitar indexación**.
+6. Después, conecta Search Console en el panel de SEO ("Conectar Google Search Console").
+
+`/robots.txt`, `/sitemap.xml` y `/llms.txt` los sirve `server.js` (probado localmente); en Railway funcionan igual porque corre el mismo servidor. Las palabras clave están en `docs/seo-keywords.md`.

@@ -69,6 +69,9 @@ export function createApp() {
   });
 
   app.get('/', (_req, res) => res.sendFile(path.join(root, 'index.html')));
+  for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt']) {
+    app.get('/' + f, (_req, res) => res.sendFile(path.join(root, f)));
+  }
   app.use('/img', express.static(path.join(root, 'img'), { maxAge: '7d' }));
   return app;
 }
