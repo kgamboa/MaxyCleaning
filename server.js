@@ -1,4 +1,5 @@
 import express from 'express';
+import compression from 'compression';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,6 +31,7 @@ export function validateLead(body = {}) {
 export function createApp() {
   const app = express();
   app.set('trust proxy', 1); // Railway sits behind a proxy
+  app.use(compression());
   app.use(express.json({ limit: '20kb' }));
 
   // tiny in-memory rate limit: 5 requests / 10 min / IP
@@ -69,7 +71,7 @@ export function createApp() {
     }
   });
 
-  app.get('/', (_req, res) => res.sendFile(path.join(root, 'index.html')));
+  app.get('/', (_req, res) => res.sendFile(path.join(root, 'index.html'), { maxAge: '5m' }));
   for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt']) {
     app.get('/' + f, (_req, res) => res.sendFile(path.join(root, f)));
   }
@@ -80,7 +82,7 @@ export function createApp() {
     if (!fs.existsSync(file)) return next();
     res.sendFile(file);
   });
-  app.use('/img', express.static(path.join(root, 'img'), { maxAge: '7d' }));
+  app.use('/img', express.static(path.join(root, 'img'), { maxAge: '30d' }));
   return app;
 }
 
