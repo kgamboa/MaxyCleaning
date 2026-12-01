@@ -1,0 +1,16 @@
+{
+  "name": "maxy-cleaning",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Maxy Cleaning website + lead form API (Express + Postgres)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.0"
+  }
+}
