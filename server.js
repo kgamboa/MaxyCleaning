@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { initDb, insertLead, setNotifyStatus } from './lib/db.js';
@@ -72,6 +73,13 @@ export function createApp() {
   for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt']) {
     app.get('/' + f, (_req, res) => res.sendFile(path.join(root, f)));
   }
+  // dedicated service pages: /airbnb-cleaning-naperville-il -> pages/airbnb-cleaning-naperville-il.html
+  app.get('/:slug', (req, res, next) => {
+    if (!/^[a-z0-9-]+$/.test(req.params.slug)) return next();
+    const file = path.join(root, 'pages', req.params.slug + '.html');
+    if (!fs.existsSync(file)) return next();
+    res.sendFile(file);
+  });
   app.use('/img', express.static(path.join(root, 'img'), { maxAge: '7d' }));
   return app;
 }
