@@ -3,13 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maxy Cleaning | House, Office & Deep Cleaning in Naperville, IL</title>
-<meta name="description" content="Woman-led, licensed and insured cleaning company in Naperville, IL. Home, office, deep, move-in/out, Airbnb and post-construction cleaning. Bilingual. Free estimates.">
+<title>Cleaning Services in Naperville, IL | Maxy Cleaning</title>
+<meta name="description" content="Residential and commercial cleaning services in Naperville, IL: home, deep, office, move-in/move-out, apartment, Airbnb and post-construction cleaning. Free estimates.">
+<link rel="canonical" href="https://maxycleaningil.com/">
+<!-- TODO: pega aqui el token de Google Search Console (metodo "Etiqueta HTML") -->
+<meta name="google-site-verification" content="REEMPLAZAR_CON_TOKEN_DE_GOOGLE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cleaning Services in Naperville, IL | Maxy Cleaning">
+<meta property="og:description" content="Residential and commercial cleaning services in Naperville, IL: home, deep, office, move-in/move-out, apartment, Airbnb and post-construction cleaning. Free estimates.">
+<meta property="og:url" content="https://maxycleaningil.com/">
+<meta property="og:image" content="https://maxycleaningil.com/img/hero-1.jpg">
+<meta property="og:site_name" content="Maxy Cleaning">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:image:alt" content="Maxy Cleaning: cleaning services in Naperville, IL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cleaning Services in Naperville, IL | Maxy Cleaning">
+<meta name="twitter:description" content="Residential and commercial cleaning services in Naperville, IL. Free estimates. Se habla español.">
+<meta name="twitter:image" content="https://maxycleaningil.com/img/hero-1.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preload" as="image" href="img/hero-1-1200.webp" imagesrcset="img/hero-1-640.webp 640w, img/hero-1-800.webp 800w, img/hero-1-1200.webp 1200w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Oxygen:wght@300;400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Oxygen:wght@300;400;700&family=Poppins:wght@600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Oxygen:wght@300;400;700&family=Poppins:wght@600;700&display=swap"></noscript>
 <style>
 :root{
  --purple:#5a3e7d;      /* logo */
@@ -63,7 +81,7 @@ nav a.on{color:var(--purple)}
 
 /* hero */
 .hero{position:relative;min-height:86vh;display:grid;align-items:center;color:#fff;overflow:hidden;background:var(--night)}
-.hero .bg{position:absolute;inset:-8% 0;background:url(https://maxycleaningil.com/images/2178722/0_0.png) center/cover;will-change:transform}
+.hero .bg{position:absolute;inset:-8% 0;will-change:transform}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(27,21,37,.82),rgba(27,21,37,.35) 70%);z-index:1}
 .hero .wrap{position:relative;z-index:2;padding-top:60px;padding-bottom:60px}
 .eyebrow{font:600 .9rem var(--lab);letter-spacing:.3em;text-transform:uppercase;margin-bottom:20px;color:#e6defa}
@@ -201,7 +219,7 @@ form .btn{width:100%;text-align:center}
 
 footer{background:var(--night);color:#fff;padding:70px 0 0}
 .fg{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
-footer h4{font:400 1.5rem var(--serif);margin-bottom:14px}
+footer h3{font:400 1.5rem var(--serif);margin-bottom:14px}
 footer p,footer a{color:#e0dbe8;font-size:.95rem;text-decoration:none;display:block;margin-bottom:6px;font-weight:400}
 footer a:hover{color:#fff;text-decoration:underline}
 .fbk{display:inline-grid!important;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--night-2);border:1px solid #3a2f4b;font-weight:700}
@@ -228,7 +246,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 .f textarea:focus{outline:none;border-color:var(--purple)}
 @media(max-width:900px){.strip .wrap{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr}}
 /* photo motion */
-.slide{position:absolute;inset:0;background-size:cover;opacity:0;transition:opacity 1.3s ease}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.3s ease}
 .slide.on{opacity:1;animation:zm 9s ease-out forwards}
 @keyframes zm{from{transform:scale(1.02)}to{transform:scale(1.12)}}
 .hdots{position:absolute;z-index:3;left:50%;bottom:64px;transform:translateX(-50%);display:flex;gap:10px}
@@ -250,6 +268,17 @@ footer a:hover{color:#fff;text-decoration:underline}
 .sp{position:fixed;pointer-events:none;z-index:90;color:var(--purple-2);font-size:14px;animation:sp .9s forwards}
 @keyframes sp{to{transform:translateY(-26px) scale(.2) rotate(90deg);opacity:0}}
 
+/* local text + at a glance */
+.areatxt{margin-top:22px;color:var(--mut)}
+.glance{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:22px;font-size:.95rem}
+.glance dt{font-weight:700;color:var(--purple)}
+.glance dd{margin:0;color:var(--mut)}
+/* service page links */
+.panel .more{margin-left:16px;font:700 .85rem var(--lab);color:var(--purple);white-space:nowrap}
+/* social */
+.soc{display:flex;flex-wrap:wrap;gap:8px}
+footer .soc a,.soc button{display:inline-block;margin:0;padding:8px 14px;border-radius:999px;background:var(--night-2);border:1px solid #3a2f4b;color:#e0dbe8;font:700 .78rem var(--lab);letter-spacing:.06em;cursor:pointer;text-decoration:none}
+footer .soc a:hover,.soc button:hover{background:var(--purple);color:#fff;text-decoration:none}
 /* form honeypot */
 .hpot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* payments */
@@ -280,6 +309,201 @@ footer a:hover{color:#fff;text-decoration:underline}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LocalBusiness",
+ "name": "Maxy Cleaning",
+ "url": "https://maxycleaningil.com/",
+ "image": "https://maxycleaningil.com/img/hero-1.jpg",
+ "logo": "https://maxycleaningil.com/img/logo.png",
+ "description": "Residential and commercial cleaning services in Naperville, IL. Woman-led, licensed, insured and bilingual.",
+ "telephone": "+1-630-345-8034",
+ "email": "marodriguez@maxycleaningil.com",
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Naperville",
+  "addressRegion": "IL",
+  "postalCode": "60563",
+  "addressCountry": "US"
+ },
+ "areaServed": [
+  {
+   "@type": "City",
+   "name": "Naperville"
+  },
+  {
+   "@type": "City",
+   "name": "Warrenville"
+  },
+  {
+   "@type": "City",
+   "name": "St. Charles"
+  },
+  {
+   "@type": "City",
+   "name": "Geneva"
+  },
+  {
+   "@type": "City",
+   "name": "Aurora"
+  }
+ ],
+ "knowsLanguage": [
+  "en",
+  "es"
+ ],
+ "paymentAccepted": "Cash, Check, Zelle",
+ "hasOfferCatalog": {
+  "@type": "OfferCatalog",
+  "name": "Cleaning services",
+  "itemListElement": [
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Home cleaning"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Residential cleaning"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Apartment cleaning"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Office cleaning"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Commercial cleaning"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Deep cleaning"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Move-in cleaning"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Move-out cleaning"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Airbnb cleaning"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Post-construction cleaning"
+    }
+   }
+  ]
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do you offer residential and commercial cleaning?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. We clean houses and apartments (residential) as well as offices and retail spaces (commercial), including deep cleaning, move-in and move-out cleaning, Airbnb turnovers and post-construction cleanup."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does a cleaning take?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A basic service typically takes three to four hours, depending on home size and condition."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you offer recurring cleaning services?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Choose weekly, every two weeks (bi-weekly) or monthly recurring cleaning."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you offer house cleaning near me in Naperville, IL?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Maxy Cleaning is based in Naperville, IL 60563 and cleans homes and businesses in Naperville, Warrenville, St. Charles, Geneva and Aurora."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you speak Spanish?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Se habla español: we serve customers in English and Spanish."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the estimate free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Send the form or call (630) 345-8034 and we will prepare a free estimate for your space."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I pay?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We accept cash, checks and Zelle. See the Pay section for details."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are you licensed and insured?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, Maxy Cleaning is fully licensed as an LLC and insured."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div id="bar"></div>
@@ -310,21 +534,21 @@ footer a:hover{color:#fff;text-decoration:underline}
 <main id="top">
 <div class="hero">
  <div class="bg" id="hbg" aria-hidden="true">
-  <div class="slide on" style="background-image:url(img/hero-1.jpg);background-position:50% 45%"></div>
-  <div class="slide" style="background-image:url(img/hero-2.jpg);background-position:50% 55%"></div>
-  <div class="slide" style="background-image:url(img/hero-3.jpg);background-position:50% 60%"></div>
+  <img class="slide on" src="img/hero-1-1200.webp" srcset="img/hero-1-640.webp 640w, img/hero-1-800.webp 800w, img/hero-1-1200.webp 1200w" sizes="100vw" width="1200" height="1600" alt="" fetchpriority="high" style="object-position:50% 45%">
+  <img class="slide" src="img/hero-2-1200.webp" srcset="img/hero-2-640.webp 640w, img/hero-2-800.webp 800w, img/hero-2-1200.webp 1200w" sizes="100vw" width="1200" height="1600" alt="" loading="lazy" style="object-position:50% 55%">
+  <img class="slide" src="img/hero-3-1200.webp" srcset="img/hero-3-640.webp 640w, img/hero-3-800.webp 800w, img/hero-3-1200.webp 1200w" sizes="100vw" width="1200" height="1600" alt="" loading="lazy" style="object-position:50% 60%">
  </div>
  <div class="wrap">
   <p class="eyebrow" id="eb">Clean Surroundings for Greater Peace of Mind</p>
-  <h1 id="h1" aria-label="Clean Spaces, Comfortable Living"></h1>
-  <p class="lead rv d2">Reliable home, office and deep cleaning in Naperville, IL and nearby towns. Woman-led, licensed, insured and bilingual.</p>
+  <h1 id="h1" aria-label="Clean Spaces, Comfortable Living">Clean Spaces, Comfortable Living</h1>
+  <p class="lead rv d2">Residential and commercial cleaning services in Naperville, IL and nearby towns: home, deep and office cleaning. Woman-led, licensed, insured and bilingual.</p>
   <div class="cta rv d3">
    <a class="btn mag" href="#contact">Contact us</a>
    <a class="btn ghost mag" href="#about">About us</a>
   </div>
   <div class="pills rv d3"><span>5 years of experience</span><span>Free estimates</span><span>Se habla español</span></div>
  </div>
- <div class="hdots" role="tablist" aria-label="Hero slides"><button type="button" class="on" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button></div>
+ <div class="hdots" role="group" aria-label="Hero slides"><button type="button" class="on" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button></div>
  <button class="harr hp" type="button" aria-label="Previous slide">‹</button><button class="harr hn" type="button" aria-label="Next slide">›</button>
  <div class="scrollhint" aria-hidden="true"></div>
 </div>
@@ -338,7 +562,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <div class="rv">
    <span class="lab">About us</span>
    <h2>Your trusted partner for a cleaner space</h2>
-   <p>Maxy Cleaning in Naperville, IL delivers reliable cleaning solutions for homes, rentals and business spaces, with consistent care and attention to detail.</p>
+   <p>Maxy Cleaning delivers reliable residential and commercial cleaning services in Naperville, IL, for homes, apartments, rentals and business spaces, with consistent care and attention to detail.</p>
    <p>From a fresh weekly home visit to a deep clean of overlooked areas, office upkeep, move-in and move-out turnovers, Airbnb prep and post-construction cleanup, each visit is handled with care so your space feels refreshed and well maintained.</p>
    <div class="facts">
     <div><strong>Unhurried cleaning</strong><span>A basic service takes 3 to 4 hours, depending on home size and condition.</span></div>
@@ -365,7 +589,7 @@ footer a:hover{color:#fff;text-decoration:underline}
  <div class="wrap">
   <div class="center rv">
    <span class="lab">Featured services</span>
-   <h2>What we offer</h2>
+   <h2>Cleaning services for homes, offices and rentals</h2>
    <p class="sub">Pick a service to see what's included.</p>
   </div>
   <div class="tabs rv" role="tablist" id="tabs"></div>
@@ -416,35 +640,39 @@ footer a:hover{color:#fff;text-decoration:underline}
   <div class="gfs"><button type="button" class="gf on" data-c="all">All</button><button type="button" class="gf" data-c="kitchen">Kitchen</button><button type="button" class="gf" data-c="living">Living areas</button><button type="button" class="gf" data-c="commercial">Commercial</button><button type="button" class="gf" data-c="construction">Post-construction</button><button type="button" class="gf" data-c="details">Details</button></div>
  </div>
  <div class="track" id="track">
-  <img src="img/gallery-01.jpg" data-k="store-polished" data-c="commercial" alt="Polished concrete floor in a retail store, cleaned" loading="lazy" width="300" height="400">
-  <img src="img/gallery-02.jpg" data-k="store-banner-aisle" data-c="commercial" alt="Long retail aisle with clean, glossy floor" loading="lazy" width="300" height="400">
-  <img src="img/gallery-03.jpg" data-k="store-glossy-aisle" data-c="commercial" alt="Retail aisle floor with a mirror-like shine" loading="lazy" width="300" height="400">
-  <img src="img/gallery-04.jpg" data-k="store-floor-closeup" data-c="commercial" alt="Close-up of a polished retail floor" loading="lazy" width="300" height="400">
-  <img src="img/gallery-05.jpg" data-k="store-sign-aisle" data-c="commercial" alt="Retail aisle, swept and polished" loading="lazy" width="300" height="400">
-  <img src="img/gallery-06.jpg" data-k="store-aisle" data-c="commercial" alt="Long retail aisle with spotless floors" loading="lazy" width="300" height="400">
-  <img src="img/gallery-07.jpg" data-k="store-wall" data-c="commercial" alt="Retail wall shelving, dusted and wiped down" loading="lazy" width="300" height="400">
-  <img src="img/gallery-08.jpg" data-k="store-endcap" data-c="commercial" alt="Retail store end caps and floor after cleaning" loading="lazy" width="300" height="400">
-  <img src="img/gallery-09.jpg" data-k="store-slatwall" data-c="commercial" alt="Slatwall displays and floor, cleaned" loading="lazy" width="300" height="400">
-  <img src="img/gallery-10.jpg" data-k="store-aisle-2" data-c="commercial" alt="Clean store aisle with bright, even floors" loading="lazy" width="300" height="400">
-  <img src="img/gallery-11.jpg" data-k="store-prep" data-c="construction" alt="Retail space during build-out, ready for a final clean" loading="lazy" width="300" height="400">
-  <img src="img/gallery-12.jpg" data-k="site-floor" data-c="construction" alt="Concrete floor in a renovation space" loading="lazy" width="300" height="400">
-  <img src="img/gallery-13.jpg" data-k="pantry" data-c="kitchen" alt="Kitchen cabinets, pantry and fridge wiped clean" loading="lazy" width="300" height="400">
-  <img src="img/gallery-14.jpg" data-k="stove-before" data-c="kitchen" alt="Kitchen range and hood area" loading="lazy" width="300" height="400">
-  <img src="img/gallery-15.jpg" data-k="open-plan" data-c="kitchen" alt="Open kitchen and living area with polished hardwood floors" loading="lazy" width="300" height="400">
-  <img src="img/gallery-16.jpg" data-k="sink-window" data-c="kitchen" alt="Clean granite counters and kitchen sink by the window" loading="lazy" width="300" height="400">
-  <img src="img/gallery-17.jpg" data-k="mopping" data-c="kitchen" alt="Maxy Cleaning team member mopping a kitchen floor" loading="lazy" width="300" height="400">
-  <img src="img/gallery-18.jpg" data-k="stove-hood" data-c="kitchen" alt="Spotless stove and range hood" loading="lazy" width="300" height="400">
-  <img src="img/gallery-19.jpg" data-k="sink-dishwasher" data-c="kitchen" alt="Sink, dishwasher and cabinets cleaned" loading="lazy" width="300" height="400">
-  <img src="img/gallery-20.jpg" data-k="peninsula" data-c="kitchen" alt="Kitchen peninsula with polished granite" loading="lazy" width="300" height="400">
-  <img src="img/gallery-21.jpg" data-k="kitchen-hall" data-c="kitchen" alt="Tidy kitchen with shining wood floors" loading="lazy" width="300" height="400">
-  <img src="img/gallery-22.jpg" data-k="dining" data-c="living" alt="Dining nook and rug, ready to enjoy" loading="lazy" width="300" height="400">
-  <img src="img/gallery-23.jpg" data-k="living-floor" data-c="living" alt="Living room floor with a mirror shine" loading="lazy" width="300" height="400">
-  <img src="img/gallery-24.jpg" data-k="mantel" data-c="living" alt="Fireplace and mantel, dusted and tidy" loading="lazy" width="300" height="400">
-  <img src="img/gallery-25.jpg" data-k="fireplace-corner" data-c="living" alt="Living room corner by the fireplace" loading="lazy" width="300" height="400">
-  <img src="img/gallery-26.jpg" data-k="tv-console" data-c="living" alt="TV area and console, dust-free" loading="lazy" width="300" height="400">
-  <img src="img/gallery-27.jpg" data-k="chaise-wine" data-c="living" alt="Cozy lounge corner, neatly arranged" loading="lazy" width="300" height="400">
-  <img src="img/gallery-28.jpg" data-k="pet-mat" data-c="details" alt="Pet feeding area, wiped and tidy" loading="lazy" width="300" height="400">
-  <img src="img/gallery-29.jpg" data-k="dog-door" data-c="details" alt="Deck and glass door, streak-free" loading="lazy" width="300" height="400">
+  <img src="img/gallery-01.webp" data-k="store-polished" data-c="commercial" alt="Polished concrete floor in a retail store, cleaned" loading="lazy" width="300" height="400">
+  <img src="img/gallery-02.webp" data-k="store-banner-aisle" data-c="commercial" alt="Long retail aisle with clean, glossy floor" loading="lazy" width="300" height="400">
+  <img src="img/gallery-03.webp" data-k="store-glossy-aisle" data-c="commercial" alt="Retail aisle floor with a mirror-like shine" loading="lazy" width="300" height="400">
+  <img src="img/gallery-04.webp" data-k="store-floor-closeup" data-c="commercial" alt="Close-up of a polished retail floor" loading="lazy" width="300" height="400">
+  <img src="img/gallery-05.webp" data-k="store-sign-aisle" data-c="commercial" alt="Retail aisle, swept and polished" loading="lazy" width="300" height="400">
+  <img src="img/gallery-06.webp" data-k="store-aisle" data-c="commercial" alt="Long retail aisle with spotless floors" loading="lazy" width="300" height="400">
+  <img src="img/gallery-07.webp" data-k="store-wall" data-c="commercial" alt="Retail wall shelving, dusted and wiped down" loading="lazy" width="300" height="400">
+  <img src="img/gallery-08.webp" data-k="store-endcap" data-c="commercial" alt="Retail store end caps and floor after cleaning" loading="lazy" width="300" height="400">
+  <img src="img/gallery-09.webp" data-k="store-slatwall" data-c="commercial" alt="Slatwall displays and floor, cleaned" loading="lazy" width="300" height="400">
+  <img src="img/gallery-10.webp" data-k="store-aisle-2" data-c="commercial" alt="Clean store aisle with bright, even floors" loading="lazy" width="300" height="400">
+  <img src="img/gallery-11.webp" data-k="store-prep" data-c="construction" alt="Retail space during build-out, ready for a final clean" loading="lazy" width="300" height="400">
+  <img src="img/gallery-12.webp" data-k="site-floor" data-c="construction" alt="Concrete floor in a renovation space" loading="lazy" width="300" height="400">
+  <img src="img/gallery-13.webp" data-k="pantry" data-c="kitchen" alt="Kitchen cabinets, pantry and fridge wiped clean" loading="lazy" width="300" height="400">
+  <img src="img/gallery-14.webp" data-k="stove-before" data-c="kitchen" alt="Kitchen range and hood area" loading="lazy" width="300" height="400">
+  <img src="img/gallery-15.webp" data-k="open-plan" data-c="kitchen" alt="Open kitchen and living area with polished hardwood floors" loading="lazy" width="300" height="400">
+  <img src="img/gallery-16.webp" data-k="sink-window" data-c="kitchen" alt="Clean granite counters and kitchen sink by the window" loading="lazy" width="300" height="400">
+  <img src="img/gallery-17.webp" data-k="mopping" data-c="kitchen" alt="Maxy Cleaning team member mopping a kitchen floor" loading="lazy" width="300" height="400">
+  <img src="img/gallery-18.webp" data-k="stove-hood" data-c="kitchen" alt="Spotless stove and range hood" loading="lazy" width="300" height="400">
+  <img src="img/gallery-19.webp" data-k="sink-dishwasher" data-c="kitchen" alt="Sink, dishwasher and cabinets cleaned" loading="lazy" width="300" height="400">
+  <img src="img/gallery-20.webp" data-k="peninsula" data-c="kitchen" alt="Kitchen peninsula with polished granite" loading="lazy" width="300" height="400">
+  <img src="img/gallery-21.webp" data-k="kitchen-hall" data-c="kitchen" alt="Tidy kitchen with shining wood floors" loading="lazy" width="300" height="400">
+  <img src="img/gallery-22.webp" data-k="dining" data-c="living" alt="Dining nook and rug, ready to enjoy" loading="lazy" width="300" height="400">
+  <img src="img/gallery-23.webp" data-k="living-floor" data-c="living" alt="Living room floor with a mirror shine" loading="lazy" width="300" height="400">
+  <img src="img/gallery-24.webp" data-k="mantel" data-c="living" alt="Fireplace and mantel, dusted and tidy" loading="lazy" width="300" height="400">
+  <img src="img/gallery-25.webp" data-k="fireplace-corner" data-c="living" alt="Living room corner by the fireplace" loading="lazy" width="300" height="400">
+  <img src="img/gallery-26.webp" data-k="tv-console" data-c="living" alt="TV area and console, dust-free" loading="lazy" width="300" height="400">
+  <img src="img/gallery-27.webp" data-k="chaise-wine" data-c="living" alt="Cozy lounge corner, neatly arranged" loading="lazy" width="300" height="400">
+  <img src="img/gallery-28.webp" data-k="pet-mat" data-c="details" alt="Pet feeding area, wiped and tidy" loading="lazy" width="300" height="400">
+  <img src="img/gallery-29.webp" data-k="dog-door" data-c="details" alt="Deck and glass door, streak-free" loading="lazy" width="300" height="400">
+  <img src="img/hardwood-floor-dining-room-1.webp" data-k="dining-chairs-floor" data-c="living" alt="Hardwood floor and dining chairs in a home after house cleaning" loading="lazy" width="300" height="400">
+  <img src="img/hardwood-floor-dining-room-2.webp" data-k="dining-floor-sheen" data-c="living" alt="Polished hardwood floor in a dining room, house cleaning result" loading="lazy" width="300" height="400">
+  <img src="img/living-room-recliner-hardwood-floor.webp" data-k="recliner-living-room" data-c="living" alt="Living room with recliner and clean, shining hardwood floor" loading="lazy" width="300" height="400">
+  <img src="img/hardwood-floor-hallway.webp" data-k="hallway-floor" data-c="living" alt="Hardwood hallway floor, cleaned and polished" loading="lazy" width="300" height="400">
  </div>
  <div class="arrows"><button id="pv" aria-label="Previous">←</button><button id="nx" aria-label="Next">→</button></div>
 </section>
@@ -530,12 +758,18 @@ footer a:hover{color:#fff;text-decoration:underline}
  <div class="wrap two">
   <div class="rv">
    <span class="lab">Service area</span>
-   <h2>Proudly serving the western suburbs</h2>
+   <h2>Cleaning services in Naperville and the western suburbs</h2>
    <div class="areas"><span>Naperville, IL</span><span>Warrenville, IL</span><span>St. Charles, IL</span><span>Geneva, IL</span><span>Aurora, IL</span></div>
+   <p class="areatxt">Maxy Cleaning provides house cleaning, apartment cleaning, office cleaning and deep cleaning in Naperville, Warrenville, St. Charles, Geneva and Aurora, Illinois.</p>
+   <dl class="glance"><dt>Business</dt><dd>Maxy Cleaning, a woman-led, licensed and insured cleaning company (LLC)</dd><dt>Location</dt><dd>Naperville, IL 60563</dd><dt>Services</dt><dd>House, apartment, office, commercial, deep, move-in, move-out, Airbnb and post-construction cleaning</dd><dt>Plans</dt><dd>One-time, weekly, every two weeks or monthly</dd><dt>Estimates</dt><dd>Free</dd><dt>Payment</dt><dd>Cash, check or Zelle</dd><dt>Languages</dt><dd>English and Spanish</dd><dt>Hours</dt><dd>Monday to Saturday, closed Sunday</dd></dl>
   </div>
   <div class="faq rv d1">
+   <details><summary>Do you offer residential and commercial cleaning?</summary><p>Yes. We clean houses and apartments (residential) as well as offices and retail spaces (commercial), including deep cleaning, move-in and move-out cleaning, Airbnb turnovers and post-construction cleanup.</p></details>
    <details><summary>How long does a cleaning take?</summary><p>A basic service typically takes three to four hours, depending on home size and condition.</p></details>
-   <details><summary>Do you offer recurring plans?</summary><p>Yes: weekly, bi-weekly and monthly.</p></details>
+   <details><summary>Do you offer recurring cleaning services?</summary><p>Yes. Choose weekly, every two weeks (bi-weekly) or monthly recurring cleaning.</p></details>
+   <details><summary>Do you offer house cleaning near me in Naperville, IL?</summary><p>Yes. Maxy Cleaning is based in Naperville, IL 60563 and cleans homes and businesses in Naperville, Warrenville, St. Charles, Geneva and Aurora.</p></details>
+   <details><summary>Do you speak Spanish?</summary><p>Yes. Se habla español: we serve customers in English and Spanish.</p></details>
+   <details><summary>Is the estimate free?</summary><p>Yes. Send the form or call (630) 345-8034 and we will prepare a free estimate for your space.</p></details>
    <details><summary>How do I pay?</summary><p>We accept cash, checks and Zelle. See the Pay section for details.</p></details>
    <details><summary>Are you licensed and insured?</summary><p>Yes, Maxy Cleaning is fully licensed as an LLC and insured.</p></details>
   </div>
@@ -545,10 +779,10 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 <footer>
  <div class="wrap fg">
-  <div><div class="flogo"><img src="img/logo.png" alt="Maxy Cleaning" width="170" height="62"></div><h4 style="margin-top:20px">Our Service Area</h4><p>Naperville, IL</p><p>Warrenville, IL</p><p>St. Charles, IL</p><p>Geneva, IL</p><p>Aurora, IL</p></div>
-  <div><h4>Quick Links</h4><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
-  <div><h4>Contact Us</h4><a href="tel:+16303458034">Phone: (630) 345-8034</a><a href="mailto:marodriguez@maxycleaningil.com">Email: marodriguez@maxycleaningil.com</a></div>
-  <div><h4>Hours of Operation</h4><p>Mon–Sat</p><p>Sun: Closed</p><h4 style="margin-top:18px">Stay Connected</h4><a class="fbk" href="https://www.facebook.com/" aria-label="Facebook">f</a></div>
+  <div><div class="flogo"><img src="img/logo.png" alt="Maxy Cleaning" width="170" height="62"></div><h3 style="margin-top:20px">Our Service Area</h3><p>Naperville, IL</p><p>Warrenville, IL</p><p>St. Charles, IL</p><p>Geneva, IL</p><p>Aurora, IL</p></div>
+  <div><h3>Quick Links</h3><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a href="/airbnb-cleaning-naperville-il">Airbnb cleaning</a><a href="/apartment-cleaning-naperville-il">Apartment cleaning</a><a href="/post-construction-cleaning-naperville-il">Post-construction cleaning</a></div>
+  <div><h3>Contact Us</h3><a href="tel:+16303458034">Phone: (630) 345-8034</a><a href="mailto:marodriguez@maxycleaningil.com">Email: marodriguez@maxycleaningil.com</a></div>
+  <div><h3>Hours of Operation</h3><p>Mon–Sat</p><p>Sun: Closed</p><h3 style="margin-top:18px" id="socH">Stay Connected</h3><div class="soc" id="soc"></div><h3 style="margin-top:18px">Share this page</h3><div class="soc" id="share"></div></div>
  </div>
  <div class="copy">Copyright © <span id="y"></span> Maxy Cleaning. All Rights Reserved.</div>
 </footer>
@@ -564,6 +798,33 @@ window.PAY={
  }
 };
 /* ===== END PAYMENT SETTINGS ===== */
+
+/* ===== ANALYTICS: Google Analytics 4 measurement ID (looks like G-ABC123XYZ4) ===== */
+window.ANALYTICS={ga4:'G-XXXXXXXXXX'};   /* TODO: replace with the real ID; the placeholder loads nothing */
+(function(){
+ var id=(window.ANALYTICS||{}).ga4||'';
+ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+ window.track=function(n,p){if(window.__ga)gtag('event',n,p||{})};
+ if(/^G-[A-Z0-9]{6,}$/.test(id)&&id!=='G-XXXXXXXXXX'){
+  window.__ga=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
+  gtag('js',new Date());gtag('config',id);
+ }
+})();
+/* ===== END ANALYTICS ===== */
+
+/* ===== SOCIAL SETTINGS: paste full profile URLs. Empty = hidden. ===== */
+window.SOCIAL={
+ facebook:'',     /* https://www.facebook.com/YourPage */
+ instagram:'',    /* https://www.instagram.com/yourhandle */
+ tiktok:'',       /* https://www.tiktok.com/@yourhandle */
+ youtube:'',      /* https://www.youtube.com/@yourchannel */
+ yelp:'',         /* https://www.yelp.com/biz/your-business */
+ nextdoor:'',     /* https://nextdoor.com/pages/your-business */
+ google:'',       /* Google Business Profile link, e.g. https://g.page/r/XXXX */
+ whatsapp:'',     /* digits only with country code, e.g. 16303458034 (adds a "WhatsApp" button) */
+ messenger:''     /* Facebook page username, e.g. MaxyCleaning (adds a "Messenger" button) */
+};
+/* ===== END SOCIAL SETTINGS ===== */
 </script>
 <script>
 (function(){
@@ -571,7 +832,7 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 $('#y').textContent=new Date().getFullYear();
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* i18n */
-var ES={"About": "Nosotros", "Services": "Servicios", "Why us": "Por qué nosotros", "Gallery": "Galería", "Contact": "Contacto", "Reliable home, office and deep cleaning in Naperville, IL and nearby towns. Woman-led, licensed, insured and bilingual.": "Limpieza confiable de casas, oficinas y limpieza profunda en Naperville, IL y alrededores. Dirigida por una mujer, con licencia, asegurada y bilingüe.", "Contact us": "Contáctanos", "About us": "Acerca de nosotros", "5 years of experience": "5 años de experiencia", "Free estimates": "Estimados gratis", "Se habla español": "Hablamos español", "Licensed LLC & insured": "LLC con licencia y asegurada", "Bilingual service": "Servicio bilingüe", "Your trusted partner for a cleaner space": "Tu aliada de confianza para un espacio más limpio", "Maxy Cleaning in Naperville, IL delivers reliable cleaning solutions for homes, rentals and business spaces, with consistent care and attention to detail.": "Maxy Cleaning, en Naperville, IL, ofrece soluciones de limpieza confiables para hogares, rentas y espacios comerciales, con cuidado constante y atención al detalle.", "From a fresh weekly home visit to a deep clean of overlooked areas, office upkeep, move-in and move-out turnovers, Airbnb prep and post-construction cleanup, each visit is handled with care so your space feels refreshed and well maintained.": "Desde una visita semanal para mantener tu hogar fresco hasta una limpieza profunda de zonas olvidadas, mantenimiento de oficinas, limpieza de mudanza, preparación de Airbnb y limpieza posconstrucción, cada visita se hace con cuidado para que tu espacio luzca renovado y bien cuidado.", "Unhurried cleaning": "Limpieza sin prisas", "A basic service takes 3 to 4 hours, depending on home size and condition.": "Un servicio básico toma de 3 a 4 horas, según el tamaño y estado del hogar.", "Order that lasts": "Orden que perdura", "We also offer home organizing to make daily life easier.": "También ofrecemos organización del hogar para facilitar tu día a día.", "Give us a call": "Llámanos", "Spotless Results": "Resultados impecables", "A clean and polished space reflects the pride we take in our work. We focus on delivering spotless results every visit.": "Un espacio limpio y pulido refleja el orgullo que ponemos en nuestro trabajo. Buscamos resultados impecables en cada visita.", "Efficient Service": "Servicio eficiente", "Time matters, and our team works efficiently to complete cleaning tasks without compromising quality, respecting your schedule.": "El tiempo importa, y nuestro equipo trabaja con eficiencia para completar la limpieza sin sacrificar calidad, respetando tu horario.", "Featured services": "Servicios destacados", "What we offer": "Lo que ofrecemos", "Pick a service to see what's included.": "Elige un servicio para ver qué incluye.", "Bringing freshness into every room": "Frescura en cada habitación", "Detailed cleaning you can count on": "Limpieza detallada en la que puedes confiar", "A consistently clean space brings comfort and order to daily living. Maxy Cleaning is a woman-led business built on five years of experience, fully licensed as an LLC and insured. A basic service typically takes three to four hours, depending on home size and condition. Recurring options include weekly, bi-weekly and monthly plans, and cash, checks and Zelle payments are accepted for all services. We also offer a home organizing service.": "Un espacio limpio de forma constante aporta comodidad y orden a la vida diaria. Maxy Cleaning es un negocio dirigido por una mujer, con cinco años de experiencia, con licencia como LLC y asegurado. Un servicio básico suele tomar de tres a cuatro horas, según el tamaño y estado del hogar. Los planes recurrentes incluyen servicio semanal, quincenal y mensual, y aceptamos efectivo, cheques y Zelle en todos los servicios. También ofrecemos servicio de organización del hogar.", "years of experience": "años de experiencia", "days a week": "días a la semana", "languages: English & Español": "idiomas: inglés y español", "About Maxy Cleaning": "Sobre Maxy Cleaning", "Why Maxy Cleaning?": "¿Por qué Maxy Cleaning?", "Bilingual Service": "Servicio bilingüe", "Serving both Spanish and English-speaking clients lets us communicate clearly throughout the entire cleaning process.": "Atender a clientes de habla hispana e inglesa nos permite comunicarnos con claridad durante todo el proceso de limpieza.", "Free Estimates": "Estimados gratis", "Free estimates and quotes tailored to your cleaning needs, with clear pricing information upfront.": "Estimados y cotizaciones gratis adaptados a tus necesidades, con información clara de precios desde el principio.", "Appointments Recommended": "Se recomienda agendar cita", "Booking in advance helps us dedicate the right time and attention to your cleaning project.": "Reservar con anticipación nos ayuda a dedicar el tiempo y la atención adecuados a tu limpieza.", "Discounts and Packages": "Descuentos y paquetes", "First-time customers can take advantage of discounts and packages designed to add value.": "Los clientes nuevos pueden aprovechar descuentos y paquetes pensados para darte más valor.", "Custom Solutions": "Soluciones a la medida", "We tailor each service to match your priorities and preferences so results fit your space and expectations.": "Adaptamos cada servicio a tus prioridades y preferencias para que el resultado se ajuste a tu espacio y expectativas.", "Detailed Approach": "Enfoque en el detalle", "Attention to detail guides every step of our process. We carefully clean each area so your property gets the care it deserves.": "La atención al detalle guía cada paso de nuestro proceso. Limpiamos cada área con cuidado para que tu propiedad reciba el trato que merece.", "Our services": "Nuestros servicios", "Real results from recent cleanings. Drag, swipe or filter. Tap a photo to enlarge.": "Resultados reales de limpiezas recientes. Arrastra, desliza o filtra. Toca una foto para ampliarla.", "All": "Todas", "Kitchen": "Cocina", "Living areas": "Áreas de estar", "Commercial": "Comercial", "Post-construction": "Posconstrucción", "Details": "Detalles", "Freshness that lasts": "Frescura que dura", "Your routine, made lighter": "Tu rutina, más ligera", "Choose a recurring service to keep your home clean and organized without adding tasks to your calendar.": "Elige un servicio recurrente para mantener tu hogar limpio y organizado sin añadir tareas a tu agenda.", "Weekly": "Semanal", "Every two weeks": "Cada dos semanas", "Monthly": "Mensual", "Flexible maintenance plans · We accept cash, checks and Zelle. Tap a plan to add it to your request.": "Planes flexibles de mantenimiento · Aceptamos efectivo, cheques y Zelle. Toca un plan para añadirlo a tu solicitud.", "How it works": "Cómo funciona", "Booking is simple": "Reservar es sencillo", "Call or send the form with a few details.": "Llama o envía el formulario con algunos datos.", "Free estimate": "Estimado gratis", "Quote tailored to your space.": "Cotización adaptada a tu espacio.", "Pick a time": "Elige horario", "Choose date and frequency.": "Escoge fecha y frecuencia.", "Enjoy the clean": "Disfruta la limpieza", "We handle the rest. Pay by cash, check or Zelle.": "Nosotros hacemos el resto. Paga con efectivo, cheque o Zelle.", "Get in touch": "Ponte en contacto", "Reach out today to schedule your first cleaning": "Escríbenos hoy para agendar tu primera limpieza", "Tell us what you need on the right and we'll prepare your free estimate.": "Cuéntanos qué necesitas en el formulario y te preparamos tu estimado gratis.", "Phone": "Teléfono", "Email": "Correo", "Based in": "Ubicados en", "Build your request": "Arma tu solicitud", "Service": "Servicio", "Frequency": "Frecuencia", "Name": "Nombre", "Email (optional)": "Correo (opcional)", "City": "Ciudad", "Tell us about your space": "Cuéntanos de tu espacio", "Send request": "Enviar solicitud", "We will contact you soon. Prefer to talk? Call (630) 345-8034.": "Te contactaremos pronto. ¿Prefieres hablar? Llama al (630) 345-8034.", "Service area": "Zona de servicio", "Proudly serving the western suburbs": "Orgullosamente al servicio de los suburbios del oeste", "How long does a cleaning take?": "¿Cuánto dura una limpieza?", "A basic service typically takes three to four hours, depending on home size and condition.": "Un servicio básico suele tomar de tres a cuatro horas, según el tamaño y estado del hogar.", "Do you offer recurring plans?": "¿Ofrecen planes recurrentes?", "Yes: weekly, bi-weekly and monthly.": "Sí: semanal, quincenal y mensual.", "How do I pay?": "¿Cómo se paga?", "We accept cash, checks and Zelle. See the Pay section for details.": "Aceptamos efectivo, cheques y Zelle. Consulta la sección Pagar.", "Are you licensed and insured?": "¿Tienen licencia y seguro?", "Yes, Maxy Cleaning is fully licensed as an LLC and insured.": "Sí, Maxy Cleaning tiene licencia como LLC y está asegurada.", "Our Service Area": "Nuestra zona de servicio", "Quick Links": "Enlaces rápidos", "Contact Us": "Contáctanos", "Phone: (630) 345-8034": "Teléfono: (630) 345-8034", "Email: marodriguez@maxycleaningil.com": "Correo: marodriguez@maxycleaningil.com", "Hours of Operation": "Horario de atención", "Mon–Sat": "Lun–Sáb", "Sun: Closed": "Dom: cerrado", "Stay Connected": "Síguenos", "Maxy Cleaning. All Rights Reserved.": "Maxy Cleaning. Todos los derechos reservados.", "Call now · (630) 345-8034": "Llama ahora · (630) 345-8034", "Clean Surroundings for Greater Peace of Mind": "Espacios limpios para mayor tranquilidad", "Clean Spaces, Comfortable Living": "Espacios limpios, vida cómoda", "A Higher Standard of Clean": "Un estándar más alto de limpieza", "Making Every Corner Look Its Best": "Hacemos que cada rincón luzca mejor", "Quality Cleaning Tailored to Your Needs": "Limpieza de calidad a tu medida", "Refreshing Spaces With Care and Precision": "Espacios renovados con cuidado y precisión", "Home cleaning": "Limpieza de casa", "Office cleaning": "Limpieza de oficina", "Deep cleaning": "Limpieza profunda", "Move-in / move-out": "Mudanza (entrada / salida)", "Airbnb": "Airbnb", "Move-in / move-out cleaning": "Limpieza de mudanza (entrada y salida)", "Airbnb cleaning": "Limpieza de Airbnb", "Post-construction cleaning": "Limpieza posconstrucción", "Our home cleaning service helps maintain a fresh and inviting living space by keeping daily mess, dust and buildup under control.": "Nuestro servicio de limpieza de casa ayuda a mantener un espacio fresco y acogedor, controlando el desorden diario, el polvo y la acumulación de suciedad.", "Kitchens and bathrooms": "Cocinas y baños", "Bedrooms and shared areas": "Recámaras y áreas compartidas", "Weekly, bi-weekly or monthly plans": "Planes semanales, quincenales o mensuales", "Clean workspaces support productivity and leave a positive impression on employees and visitors. We help maintain a professional and presentable environment throughout your facility.": "Los espacios de trabajo limpios apoyan la productividad y dejan una buena impresión en empleados y visitantes. Ayudamos a mantener un ambiente profesional y presentable en todas tus instalaciones.", "Workspaces and common areas": "Áreas de trabajo y áreas comunes", "Schedules around your business": "Horarios que se adaptan a tu negocio", "Recurring plans": "Planes recurrentes", "For spaces that need a more detailed refresh, our deep cleaning targets overlooked areas and hard-to-reach spaces to restore a higher level of cleanliness.": "Para espacios que necesitan una renovación más detallada, nuestra limpieza profunda atiende zonas olvidadas y de difícil acceso para recuperar un nivel de limpieza superior.", "Overlooked, hard-to-reach areas": "Zonas olvidadas y de difícil acceso", "Detailed, top-to-bottom focus": "Enfoque detallado de arriba a abajo", "Great as a first visit": "Ideal como primera visita", "For rental turnovers and real estate needs, we make sure properties are clean, refreshed and ready for new occupants, with careful attention to every room.": "Para cambios de inquilino y necesidades inmobiliarias, dejamos las propiedades limpias, renovadas y listas para nuevos ocupantes, con atención cuidadosa a cada habitación.", "Every room covered": "Todas las habitaciones", "Ready for new occupants": "Listo para nuevos ocupantes", "Ideal for rentals and real estate": "Ideal para rentas y bienes raíces", "Property owners and hosts rely on us to keep short-term rentals consistently prepared for guests, with a focus on cleanliness, presentation and turnaround efficiency.": "Propietarios y anfitriones confían en nosotros para mantener sus rentas a corto plazo siempre listas para los huéspedes, con enfoque en limpieza, presentación y rapidez entre estancias.", "Guest-ready presentation": "Presentación lista para huéspedes", "Fast turnaround": "Rapidez entre estancias", "Recurring turnovers": "Cambios recurrentes", "Newly built or renovated spaces receive special attention. We remove dust, debris and residue left behind after building work so the space is fully ready for use.": "Los espacios nuevos o remodelados reciben atención especial. Retiramos polvo, escombros y residuos que deja la obra para que el espacio quede listo para usarse.", "Dust and debris removal": "Retiro de polvo y escombros", "Residue cleanup": "Limpieza de residuos", "Space ready for use": "Espacio listo para usarse", "Request this service": "Solicitar este servicio", "One-time": "Una vez", "Bi-weekly": "Quincenal", "We recommend booking in advance. A basic visit takes 3 to 4 hours.": "Recomendamos reservar con anticipación. Una visita básica toma de 3 a 4 horas.", "Recurring plans keep your space steadily fresh. Ask about discounts for new clients.": "Los planes recurrentes mantienen tu espacio siempre fresco. Pregunta por descuentos para clientes nuevos.", "Your request is ready. Send it from your email app. If it does not open, call (630) 345-8034.": "Tu solicitud está lista. Envíala desde tu app de correo. Si no se abre, llama al (630) 345-8034.", "Sending...": "Enviando...", "Thanks! We received your request and will contact you soon.": "¡Gracias! Recibimos tu solicitud y te contactaremos pronto.", "Free estimate request": "Solicitud de estimado gratis", "EMAILBODY": "Hola Maxy Cleaning,\n\nMe gustaría solicitar un estimado gratis.\n\nNombre: {name}\nTeléfono: {phone}\nCorreo: {email}\nCiudad: {city}\nServicio: {service}\nFrecuencia: {freq}\nComplementos: {extras}\n\nDetalles:\n{details}\n\nGracias.", "Not provided": "No indicado", "To be confirmed": "Por confirmar", "PH_ct": "Ej. Naperville", "PH_dt": "Tamaño aproximado, frecuencia deseada o cualquier detalle importante…", "TITLE": "Maxy Cleaning | Limpieza de casas, oficinas y limpieza profunda en Naperville, IL"},lang='en';
+var ES={"About": "Nosotros", "Services": "Servicios", "Why us": "Por qué nosotros", "Gallery": "Galería", "Contact": "Contacto", "Residential and commercial cleaning services in Naperville, IL and nearby towns: home, deep and office cleaning. Woman-led, licensed, insured and bilingual.": "Servicios de limpieza residencial y comercial en Naperville, IL y alrededores: limpieza de casas, profunda y de oficinas. Dirigida por una mujer, con licencia, asegurada y bilingüe.", "Contact us": "Contáctanos", "About us": "Acerca de nosotros", "5 years of experience": "5 años de experiencia", "Free estimates": "Estimados gratis", "Se habla español": "Hablamos español", "Licensed LLC & insured": "LLC con licencia y asegurada", "Bilingual service": "Servicio bilingüe", "Your trusted partner for a cleaner space": "Tu aliada de confianza para un espacio más limpio", "Maxy Cleaning delivers reliable residential and commercial cleaning services in Naperville, IL, for homes, apartments, rentals and business spaces, with consistent care and attention to detail.": "Maxy Cleaning ofrece servicios de limpieza residencial y comercial confiables en Naperville, IL, para casas, apartamentos, rentas y espacios de negocio, con cuidado constante y atención al detalle.", "From a fresh weekly home visit to a deep clean of overlooked areas, office upkeep, move-in and move-out turnovers, Airbnb prep and post-construction cleanup, each visit is handled with care so your space feels refreshed and well maintained.": "Desde una visita semanal para mantener tu hogar fresco hasta una limpieza profunda de zonas olvidadas, mantenimiento de oficinas, limpieza de mudanza, preparación de Airbnb y limpieza posconstrucción, cada visita se hace con cuidado para que tu espacio luzca renovado y bien cuidado.", "Unhurried cleaning": "Limpieza sin prisas", "A basic service takes 3 to 4 hours, depending on home size and condition.": "Un servicio básico toma de 3 a 4 horas, según el tamaño y estado del hogar.", "Order that lasts": "Orden que perdura", "We also offer home organizing to make daily life easier.": "También ofrecemos organización del hogar para facilitar tu día a día.", "Give us a call": "Llámanos", "Spotless Results": "Resultados impecables", "A clean and polished space reflects the pride we take in our work. We focus on delivering spotless results every visit.": "Un espacio limpio y pulido refleja el orgullo que ponemos en nuestro trabajo. Buscamos resultados impecables en cada visita.", "Efficient Service": "Servicio eficiente", "Time matters, and our team works efficiently to complete cleaning tasks without compromising quality, respecting your schedule.": "El tiempo importa, y nuestro equipo trabaja con eficiencia para completar la limpieza sin sacrificar calidad, respetando tu horario.", "Featured services": "Servicios destacados", "Cleaning services for homes, offices and rentals": "Servicios de limpieza para casas, oficinas y rentas", "Pick a service to see what's included.": "Elige un servicio para ver qué incluye.", "Bringing freshness into every room": "Frescura en cada habitación", "Detailed cleaning you can count on": "Limpieza detallada en la que puedes confiar", "A consistently clean space brings comfort and order to daily living. Maxy Cleaning is a woman-led business built on five years of experience, fully licensed as an LLC and insured. A basic service typically takes three to four hours, depending on home size and condition. Recurring options include weekly, bi-weekly and monthly plans, and cash, checks and Zelle payments are accepted for all services. We also offer a home organizing service.": "Un espacio limpio de forma constante aporta comodidad y orden a la vida diaria. Maxy Cleaning es un negocio dirigido por una mujer, con cinco años de experiencia, con licencia como LLC y asegurado. Un servicio básico suele tomar de tres a cuatro horas, según el tamaño y estado del hogar. Los planes recurrentes incluyen servicio semanal, quincenal y mensual, y aceptamos efectivo, cheques y Zelle en todos los servicios. También ofrecemos servicio de organización del hogar.", "years of experience": "años de experiencia", "days a week": "días a la semana", "languages: English & Español": "idiomas: inglés y español", "About Maxy Cleaning": "Sobre Maxy Cleaning", "Why Maxy Cleaning?": "¿Por qué Maxy Cleaning?", "Bilingual Service": "Servicio bilingüe", "Serving both Spanish and English-speaking clients lets us communicate clearly throughout the entire cleaning process.": "Atender a clientes de habla hispana e inglesa nos permite comunicarnos con claridad durante todo el proceso de limpieza.", "Free Estimates": "Estimados gratis", "Free estimates and quotes tailored to your cleaning needs, with clear pricing information upfront.": "Estimados y cotizaciones gratis adaptados a tus necesidades, con información clara de precios desde el principio.", "Appointments Recommended": "Se recomienda agendar cita", "Booking in advance helps us dedicate the right time and attention to your cleaning project.": "Reservar con anticipación nos ayuda a dedicar el tiempo y la atención adecuados a tu limpieza.", "Discounts and Packages": "Descuentos y paquetes", "First-time customers can take advantage of discounts and packages designed to add value.": "Los clientes nuevos pueden aprovechar descuentos y paquetes pensados para darte más valor.", "Custom Solutions": "Soluciones a la medida", "We tailor each service to match your priorities and preferences so results fit your space and expectations.": "Adaptamos cada servicio a tus prioridades y preferencias para que el resultado se ajuste a tu espacio y expectativas.", "Detailed Approach": "Enfoque en el detalle", "Attention to detail guides every step of our process. We carefully clean each area so your property gets the care it deserves.": "La atención al detalle guía cada paso de nuestro proceso. Limpiamos cada área con cuidado para que tu propiedad reciba el trato que merece.", "Our services": "Nuestros servicios", "Real results from recent cleanings. Drag, swipe or filter. Tap a photo to enlarge.": "Resultados reales de limpiezas recientes. Arrastra, desliza o filtra. Toca una foto para ampliarla.", "All": "Todas", "Kitchen": "Cocina", "Living areas": "Áreas de estar", "Commercial": "Comercial", "Post-construction": "Posconstrucción", "Details": "Detalles", "Freshness that lasts": "Frescura que dura", "Your routine, made lighter": "Tu rutina, más ligera", "Choose a recurring service to keep your home clean and organized without adding tasks to your calendar.": "Elige un servicio recurrente para mantener tu hogar limpio y organizado sin añadir tareas a tu agenda.", "Weekly": "Semanal", "Every two weeks": "Cada dos semanas", "Monthly": "Mensual", "Flexible maintenance plans · We accept cash, checks and Zelle. Tap a plan to add it to your request.": "Planes flexibles de mantenimiento · Aceptamos efectivo, cheques y Zelle. Toca un plan para añadirlo a tu solicitud.", "How it works": "Cómo funciona", "Booking is simple": "Reservar es sencillo", "Call or send the form with a few details.": "Llama o envía el formulario con algunos datos.", "Free estimate": "Estimado gratis", "Quote tailored to your space.": "Cotización adaptada a tu espacio.", "Pick a time": "Elige horario", "Choose date and frequency.": "Escoge fecha y frecuencia.", "Enjoy the clean": "Disfruta la limpieza", "We handle the rest. Pay by cash, check or Zelle.": "Nosotros hacemos el resto. Paga con efectivo, cheque o Zelle.", "Get in touch": "Ponte en contacto", "Reach out today to schedule your first cleaning": "Escríbenos hoy para agendar tu primera limpieza", "Tell us what you need on the right and we'll prepare your free estimate.": "Cuéntanos qué necesitas en el formulario y te preparamos tu estimado gratis.", "Phone": "Teléfono", "Email": "Correo", "Based in": "Ubicados en", "Build your request": "Arma tu solicitud", "Service": "Servicio", "Frequency": "Frecuencia", "Name": "Nombre", "Email (optional)": "Correo (opcional)", "City": "Ciudad", "Tell us about your space": "Cuéntanos de tu espacio", "Send request": "Enviar solicitud", "We will contact you soon. Prefer to talk? Call (630) 345-8034.": "Te contactaremos pronto. ¿Prefieres hablar? Llama al (630) 345-8034.", "Service area": "Zona de servicio", "Cleaning services in Naperville and the western suburbs": "Servicios de limpieza en Naperville y los suburbios del oeste", "How long does a cleaning take?": "¿Cuánto dura una limpieza?", "A basic service typically takes three to four hours, depending on home size and condition.": "Un servicio básico suele tomar de tres a cuatro horas, según el tamaño y estado del hogar.", "Do you offer recurring cleaning services?": "¿Ofrecen servicios de limpieza recurrente?", "Yes. Choose weekly, every two weeks (bi-weekly) or monthly recurring cleaning.": "Sí. Elige limpieza recurrente semanal, cada dos semanas (quincenal) o mensual.", "How do I pay?": "¿Cómo se paga?", "We accept cash, checks and Zelle. See the Pay section for details.": "Aceptamos efectivo, cheques y Zelle. Consulta la sección Pagar.", "Are you licensed and insured?": "¿Tienen licencia y seguro?", "Yes, Maxy Cleaning is fully licensed as an LLC and insured.": "Sí, Maxy Cleaning tiene licencia como LLC y está asegurada.", "Our Service Area": "Nuestra zona de servicio", "Quick Links": "Enlaces rápidos", "Contact Us": "Contáctanos", "Phone: (630) 345-8034": "Teléfono: (630) 345-8034", "Email: marodriguez@maxycleaningil.com": "Correo: marodriguez@maxycleaningil.com", "Hours of Operation": "Horario de atención", "Mon–Sat": "Lun–Sáb", "Sun: Closed": "Dom: cerrado", "Stay Connected": "Síguenos", "Maxy Cleaning. All Rights Reserved.": "Maxy Cleaning. Todos los derechos reservados.", "Call now · (630) 345-8034": "Llama ahora · (630) 345-8034", "Clean Surroundings for Greater Peace of Mind": "Espacios limpios para mayor tranquilidad", "Clean Spaces, Comfortable Living": "Espacios limpios, vida cómoda", "A Higher Standard of Clean": "Un estándar más alto de limpieza", "Making Every Corner Look Its Best": "Hacemos que cada rincón luzca mejor", "Quality Cleaning Tailored to Your Needs": "Limpieza de calidad a tu medida", "Refreshing Spaces With Care and Precision": "Espacios renovados con cuidado y precisión", "Home cleaning": "Limpieza de casa", "Office cleaning": "Limpieza de oficina", "Deep cleaning": "Limpieza profunda", "Move-in / move-out": "Mudanza (entrada / salida)", "Airbnb": "Airbnb", "Move-in / move-out cleaning": "Limpieza de mudanza (entrada y salida)", "Airbnb cleaning": "Limpieza de Airbnb", "Post-construction cleaning": "Limpieza posconstrucción", "Our residential cleaning service helps keep houses and apartments fresh and inviting by controlling daily mess, dust and buildup.": "Nuestro servicio de limpieza residencial ayuda a mantener casas y apartamentos frescos y acogedores, controlando el desorden diario, el polvo y la acumulación de suciedad.", "Kitchens and bathrooms": "Cocinas y baños", "Bedrooms and shared areas": "Recámaras y áreas compartidas", "Weekly, bi-weekly or monthly plans": "Planes semanales, quincenales o mensuales", "Commercial and office cleaning for clean workspaces that support productivity and leave a positive impression on employees and visitors. We help maintain a professional and presentable environment throughout your facility.": "Limpieza comercial y de oficinas para espacios de trabajo limpios que apoyan la productividad y dejan una buena impresión en empleados y visitantes. Ayudamos a mantener un ambiente profesional y presentable en todas tus instalaciones.", "Workspaces and common areas": "Áreas de trabajo y áreas comunes", "Schedules around your business": "Horarios que se adaptan a tu negocio", "Recurring plans": "Planes recurrentes", "For spaces that need a more detailed refresh, our deep cleaning targets overlooked areas and hard-to-reach spaces to restore a higher level of cleanliness.": "Para espacios que necesitan una renovación más detallada, nuestra limpieza profunda atiende zonas olvidadas y de difícil acceso para recuperar un nivel de limpieza superior.", "Overlooked, hard-to-reach areas": "Zonas olvidadas y de difícil acceso", "Detailed, top-to-bottom focus": "Enfoque detallado de arriba a abajo", "Great as a first visit": "Ideal como primera visita", "For rental turnovers and real estate needs, we make sure properties are clean, refreshed and ready for new occupants, with careful attention to every room.": "Para cambios de inquilino y necesidades inmobiliarias, dejamos las propiedades limpias, renovadas y listas para nuevos ocupantes, con atención cuidadosa a cada habitación.", "Every room covered": "Todas las habitaciones", "Ready for new occupants": "Listo para nuevos ocupantes", "Ideal for rentals and real estate": "Ideal para rentas y bienes raíces", "Property owners and hosts rely on us to keep short-term rentals consistently prepared for guests, with a focus on cleanliness, presentation and turnaround efficiency.": "Propietarios y anfitriones confían en nosotros para mantener sus rentas a corto plazo siempre listas para los huéspedes, con enfoque en limpieza, presentación y rapidez entre estancias.", "Guest-ready presentation": "Presentación lista para huéspedes", "Fast turnaround": "Rapidez entre estancias", "Recurring turnovers": "Cambios recurrentes", "Newly built or renovated spaces receive special attention. We remove dust, debris and residue left behind after building work so the space is fully ready for use.": "Los espacios nuevos o remodelados reciben atención especial. Retiramos polvo, escombros y residuos que deja la obra para que el espacio quede listo para usarse.", "Dust and debris removal": "Retiro de polvo y escombros", "Residue cleanup": "Limpieza de residuos", "Space ready for use": "Espacio listo para usarse", "Request this service": "Solicitar este servicio", "One-time": "Una vez", "Bi-weekly": "Quincenal", "We recommend booking in advance. A basic visit takes 3 to 4 hours.": "Recomendamos reservar con anticipación. Una visita básica toma de 3 a 4 horas.", "Recurring plans keep your space steadily fresh. Ask about discounts for new clients.": "Los planes recurrentes mantienen tu espacio siempre fresco. Pregunta por descuentos para clientes nuevos.", "Your request is ready. Send it from your email app. If it does not open, call (630) 345-8034.": "Tu solicitud está lista. Envíala desde tu app de correo. Si no se abre, llama al (630) 345-8034.", "Sending...": "Enviando...", "Thanks! We received your request and will contact you soon.": "¡Gracias! Recibimos tu solicitud y te contactaremos pronto.", "Home & apartment cleaning": "Limpieza de casas y apartamentos", "Office & commercial cleaning": "Limpieza de oficinas y comercial", "Do you offer residential and commercial cleaning?": "¿Ofrecen limpieza residencial y comercial?", "Yes. We clean houses and apartments (residential) as well as offices and retail spaces (commercial), including deep cleaning, move-in and move-out cleaning, Airbnb turnovers and post-construction cleanup.": "Sí. Limpiamos casas y apartamentos (residencial) y también oficinas y locales comerciales (comercial), incluyendo limpieza profunda, de mudanza (entrada y salida), de Airbnb y posconstrucción.", "Maxy Cleaning provides house cleaning, apartment cleaning, office cleaning and deep cleaning in Naperville, Warrenville, St. Charles, Geneva and Aurora, Illinois.": "Maxy Cleaning ofrece limpieza de casas, de apartamentos, de oficinas y limpieza profunda en Naperville, Warrenville, St. Charles, Geneva y Aurora, Illinois.", "Business": "Empresa", "Maxy Cleaning, a woman-led, licensed and insured cleaning company (LLC)": "Maxy Cleaning, empresa de limpieza dirigida por una mujer, con licencia y asegurada (LLC)", "Location": "Ubicación", "Naperville, IL 60563": "Naperville, IL 60563", "Services": "Servicios", "House, apartment, office, commercial, deep, move-in, move-out, Airbnb and post-construction cleaning": "Limpieza de casas, apartamentos, oficinas, comercial, profunda, de entrada y salida de mudanza, Airbnb y posconstrucción", "Plans": "Planes", "One-time, weekly, every two weeks or monthly": "Una sola vez, semanal, cada dos semanas o mensual", "Estimates": "Estimados", "Free": "Gratis", "Payment": "Pago", "Cash, check or Zelle": "Efectivo, cheque o Zelle", "Languages": "Idiomas", "English and Spanish": "Inglés y español", "Hours": "Horario", "Monday to Saturday, closed Sunday": "Lunes a sábado, domingo cerrado", "Do you offer house cleaning near me in Naperville, IL?": "¿Ofrecen limpieza de casas cerca de mí en Naperville, IL?", "Yes. Maxy Cleaning is based in Naperville, IL 60563 and cleans homes and businesses in Naperville, Warrenville, St. Charles, Geneva and Aurora.": "Sí. Maxy Cleaning tiene su base en Naperville, IL 60563 y limpia casas y negocios en Naperville, Warrenville, St. Charles, Geneva y Aurora.", "Do you speak Spanish?": "¿Hablan español?", "Yes. Se habla español: we serve customers in English and Spanish.": "Sí. Se habla español: atendemos a nuestros clientes en inglés y en español.", "Is the estimate free?": "¿El estimado es gratis?", "Yes. Send the form or call (630) 345-8034 and we will prepare a free estimate for your space.": "Sí. Envía el formulario o llama al (630) 345-8034 y prepararemos un estimado gratis para tu espacio.", "Share this page": "Comparte esta página", "Copy link": "Copiar enlace", "Link copied!": "¡Enlace copiado!", "Chat with us": "Escríbenos", "Apartment cleaning": "Limpieza de apartamentos", "Apartment cleaning in Naperville": "Limpieza de apartamentos en Naperville", "Airbnb cleaning in Naperville": "Limpieza para Airbnb en Naperville", "Post-construction cleaning in Naperville": "Limpieza posconstrucción en Naperville", "Free estimate request": "Solicitud de estimado gratis", "EMAILBODY": "Hola Maxy Cleaning,\n\nMe gustaría solicitar un estimado gratis.\n\nNombre: {name}\nTeléfono: {phone}\nCorreo: {email}\nCiudad: {city}\nServicio: {service}\nFrecuencia: {freq}\nComplementos: {extras}\n\nDetalles:\n{details}\n\nGracias.", "Not provided": "No indicado", "To be confirmed": "Por confirmar", "PH_ct": "Ej. Naperville", "PH_dt": "Tamaño aproximado, frecuencia deseada o cualquier detalle importante…", "TITLE": "Servicios de limpieza en Naperville, IL | Maxy Cleaning"},lang='en';
 try{lang=localStorage.getItem('mx-lang')==='es'?'es':'en'}catch(e){}
 Object.assign(ES,{"Add-ons": "Complementos", "Make it even better": "Hazlo aún mejor", "Pick any extras and they are added to your request below.": "Elige los extras que quieras y se añaden a tu solicitud.", "Add-ons (optional)": "Complementos (opcional)", "Add": "Añadir", "Added": "Añadido", "None": "Ninguno", "Inside oven": "Interior del horno", "Inside refrigerator": "Interior del refrigerador", "Interior windows": "Ventanas por dentro", "Inside cabinets": "Interior de gabinetes", "Laundry & folding": "Lavandería y doblado", "Home organizing": "Organización del hogar", "Pay": "Pagar", "Payments": "Pagos", "Pay your way": "Paga a tu manera", "Pay with Zelle": "Pagar con Zelle", "Send your payment from your bank app. Zelle has no fees for you.": "Envía tu pago desde la app de tu banco. Zelle no te cobra comisión.", "Send to": "Enviar a", "Name on account": "Nombre en la cuenta", "Copy Zelle email or phone": "Copiar correo o teléfono de Zelle", "Copied!": "¡Copiado!", "One-time payment": "Pago único", "Open your bank app and choose Zelle.": "Abre la app de tu banco y elige Zelle.", "Send to the email or phone above, or scan the QR code.": "Envía al correo o teléfono de arriba, o escanea el código QR.", "Enter the amount of your invoice and write your name and service date in the memo.": "Escribe el monto de tu factura y pon tu nombre y la fecha del servicio en la nota.", "Repeat every week or month": "Repetir cada semana o mes", "In your bank app, open Zelle and choose Send, then Recurring (not every bank offers this).": "En la app de tu banco abre Zelle, elige Enviar y luego Recurrente (no todos los bancos lo ofrecen).", "Pick the same recipient, the amount of your plan, and Weekly, Every two weeks or Monthly.": "Elige el mismo destinatario, el monto de tu plan y Semanal, Cada dos semanas o Mensual.", "Pay with Zelle from your bank app. It is fast and has no fees.": "Paga con Zelle desde la app de tu banco. Es rápido y no tiene comisiones.", "Choose the day of your cleaning and write your name in the memo.": "Elige el día de tu limpieza y pon tu nombre en la nota.", "Zelle payments are final. Only pay to the details shown here; we will never ask you to pay to a different email or number.": "Los pagos por Zelle son definitivos. Paga solo a los datos mostrados aquí; nunca te pediremos pagar a otro correo o número."});
 function T(x){return lang==='es'&&ES[x]?ES[x]:x}
@@ -617,17 +878,52 @@ if(matchMedia('(hover:hover)').matches&&!reduce){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){})}else{var i=document.createElement('textarea');i.value=txt;document.body.appendChild(i);i.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(i)}};
 })();
 
+/* analytics events (no-ops until a real GA4 ID is set) */
+document.addEventListener('click',function(e){
+ var a=e.target.closest('a,button');if(!a||!window.track)return;
+ var h=a.getAttribute('href')||'';
+ if(h.indexOf('tel:')===0)track('click_phone');
+ else if(h.indexOf('mailto:')===0)track('click_email');
+ else if(a.closest('#share'))track('share',{method:a.textContent});
+ else if(/wa\.me|m\.me/.test(h))track('click_chat',{channel:/wa\.me/.test(h)?'whatsapp':'messenger'});
+ else if(a.closest('#soc'))track('click_social',{network:a.textContent});
+ else if(a.id==='zCopy')track('click_zelle_copy');
+ else if(a.closest('#lang'))track('language_change',{language:a.dataset.l});
+},true);
+/* social links, share buttons, sameAs */
+(function(){
+ var S=window.SOCIAL||{},soc=$('#soc'),share=$('#share'),NAMES=[['facebook','Facebook'],['instagram','Instagram'],['tiktok','TikTok'],['youtube','YouTube'],['yelp','Yelp'],['nextdoor','Nextdoor'],['google','Google Business']];
+ var urls=[];
+ NAMES.forEach(function(n){var u=S[n[0]];if(!u)return;urls.push(u);var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='me noopener';a.textContent=n[1];soc.appendChild(a)});
+ if(!urls.length){soc.hidden=true;$('#socH').hidden=true}
+ var contact=$('.contact');
+ function ci(href,icon,label,text){var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.innerHTML='<span>'+icon+'</span><span><small>'+label+'</small>'+text+'</span>';contact.appendChild(a)}
+ if(S.whatsapp)ci('https://wa.me/'+String(S.whatsapp).replace(/\D/g,''),'💬','WhatsApp','Chat with us');
+ if(S.messenger)ci('https://m.me/'+S.messenger,'💬','Messenger','Chat with us');
+ /* sameAs in the LocalBusiness structured data */
+ if(urls.length)$$('script[type="application/ld+json"]').forEach(function(s){try{var j=JSON.parse(s.textContent);if(j['@type']==='LocalBusiness'){j.sameAs=urls;s.textContent=JSON.stringify(j)}}catch(e){}});
+ /* share */
+ var link=($('link[rel=canonical]')||{}).href||location.href,title='Maxy Cleaning | Cleaning Services in Naperville, IL';
+ function sl(href,text){var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=text;share.appendChild(a)}
+ sl('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(link),'Facebook');
+ sl('https://wa.me/?text='+encodeURIComponent(title+' '+link),'WhatsApp');
+ var cb=document.createElement('button');cb.type='button';cb.textContent='Copy link';share.appendChild(cb);
+ cb.onclick=function(){var done=function(){cb.textContent=T('Link copied!');setTimeout(function(){cb.textContent=T('Copy link')},1800)};
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:title,url:link}).catch(function(){});return}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,function(){})}else{var i=document.createElement('textarea');i.value=link;document.body.appendChild(i);i.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(i)}};
+})();
+
 /* services */
 var SV=[
- {k:'Home cleaning',t:'Home cleaning',p:'Our home cleaning service helps maintain a fresh and inviting living space by keeping daily mess, dust and buildup under control.',l:['Kitchens and bathrooms','Bedrooms and shared areas','Weekly, bi-weekly or monthly plans']},
- {k:'Office cleaning',t:'Office cleaning',p:'Clean workspaces support productivity and leave a positive impression on employees and visitors. We help maintain a professional and presentable environment throughout your facility.',l:['Workspaces and common areas','Schedules around your business','Recurring plans']},
+ {k:'Home cleaning',u:'/apartment-cleaning-naperville-il',ut:'Apartment cleaning in Naperville',t:'Home & apartment cleaning',p:'Our residential cleaning service helps keep houses and apartments fresh and inviting by controlling daily mess, dust and buildup.',l:['Kitchens and bathrooms','Bedrooms and shared areas','Weekly, bi-weekly or monthly plans']},
+ {k:'Office cleaning',t:'Office & commercial cleaning',p:'Commercial and office cleaning for clean workspaces that support productivity and leave a positive impression on employees and visitors. We help maintain a professional and presentable environment throughout your facility.',l:['Workspaces and common areas','Schedules around your business','Recurring plans']},
  {k:'Deep cleaning',t:'Deep cleaning',p:'For spaces that need a more detailed refresh, our deep cleaning targets overlooked areas and hard-to-reach spaces to restore a higher level of cleanliness.',l:['Overlooked, hard-to-reach areas','Detailed, top-to-bottom focus','Great as a first visit']},
  {k:'Move-in / move-out',t:'Move-in / move-out cleaning',p:'For rental turnovers and real estate needs, we make sure properties are clean, refreshed and ready for new occupants, with careful attention to every room.',l:['Every room covered','Ready for new occupants','Ideal for rentals and real estate']},
- {k:'Airbnb',t:'Airbnb cleaning',p:'Property owners and hosts rely on us to keep short-term rentals consistently prepared for guests, with a focus on cleanliness, presentation and turnaround efficiency.',l:['Guest-ready presentation','Fast turnaround','Recurring turnovers']},
- {k:'Post-construction',t:'Post-construction cleaning',p:'Newly built or renovated spaces receive special attention. We remove dust, debris and residue left behind after building work so the space is fully ready for use.',l:['Dust and debris removal','Residue cleanup','Space ready for use']}
+ {k:'Airbnb',u:'/airbnb-cleaning-naperville-il',ut:'Airbnb cleaning in Naperville',t:'Airbnb cleaning',p:'Property owners and hosts rely on us to keep short-term rentals consistently prepared for guests, with a focus on cleanliness, presentation and turnaround efficiency.',l:['Guest-ready presentation','Fast turnaround','Recurring turnovers']},
+ {k:'Post-construction',u:'/post-construction-cleaning-naperville-il',ut:'Post-construction cleaning in Naperville',t:'Post-construction cleaning',p:'Newly built or renovated spaces receive special attention. We remove dust, debris and residue left behind after building work so the space is fully ready for use.',l:['Dust and debris removal','Residue cleanup','Space ready for use']}
 ];
 var tabs=$('#tabs'),panel=$('#panel'),K=['open-plan','store-aisle','sink-dishwasher','fireplace-corner','chaise-wine','site-floor'];function pic(i){var e=document.querySelector('[data-k="'+K[i]+'"]');return e?e.src:''}
-var curTab=0;function show(i){curTab=i;$$('.tab').forEach(function(t,j){t.classList.toggle('on',i===j);t.setAttribute('aria-selected',i===j)});var s=SV[i];panel.innerHTML='<div class="ph" style="background-image:url('+pic(i)+')"></div><div class="tx"><h3>'+T(s.t)+'</h3><p>'+T(s.p)+'</p><ul>'+s.l.map(function(x){return'<li>'+T(x)+'</li>'}).join('')+'</ul><div><a class="btn dark" href="#contact" data-pick="'+i+'">'+T('Request this service')+'</a></div></div>'}
+var curTab=0;function show(i){curTab=i;$$('.tab').forEach(function(t,j){t.classList.toggle('on',i===j);t.setAttribute('aria-selected',i===j)});var s=SV[i];panel.innerHTML='<div class="ph" style="background-image:url('+pic(i)+')"></div><div class="tx"><h3>'+T(s.t)+'</h3><p>'+T(s.p)+'</p><ul>'+s.l.map(function(x){return'<li>'+T(x)+'</li>'}).join('')+'</ul><div><a class="btn dark" href="#contact" data-pick="'+i+'">'+T('Request this service')+'</a>'+(s.u?' <a class="more" href="'+s.u+'">'+T(s.ut)+' →</a>':'')+'</div></div>'}
 SV.forEach(function(s,i){var b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');b.textContent=T(s.k);b.onclick=function(){show(i)};tabs.appendChild(b)});
 show(0);
 panel.addEventListener('click',function(e){var a=e.target.closest('[data-pick]');if(a){var r=$('#cs input[value="'+SV[+a.dataset.pick].k+'"]');if(r){r.checked=true;sum()}}});
@@ -644,12 +940,12 @@ function val(n){var c=$('input[name='+n+']:checked');return c?c.value:''}
 function sum(){var f=val('f');$('#sum').innerHTML='<strong>'+T(val('s'))+'</strong> · '+T(f)+'<br><small>'+T(f==='One-time'?'We recommend booking in advance. A basic visit takes 3 to 4 hours.':'Recurring plans keep your space steadily fresh. Ask about discounts for new clients.')+'</small>'+(extras()?'<br><small><b>'+T('Add-ons')+':</b> '+extras()+'</small>':'');renderAds()}
 $('#fm').addEventListener('change',sum);sum();
 window.go=function(e){e.preventDefault();var btn=$('#fm button[type=submit]');
-function fallback(){var v={name:$('#nm').value,phone:$('#ph').value,email:$('#em').value||T('Not provided'),city:$('#ct').value,service:T(val('s')),freq:T(val('f')),extras:extras()||T('None'),details:$('#dt').value||T('To be confirmed')};
+function fallback(){track('generate_lead',{method:'mailto'});var v={name:$('#nm').value,phone:$('#ph').value,email:$('#em').value||T('Not provided'),city:$('#ct').value,service:T(val('s')),freq:T(val('f')),extras:extras()||T('None'),details:$('#dt').value||T('To be confirmed')};
 var b=lang==='es'?ES.EMAILBODY.replace(/\{(\w+)\}/g,function(m,k){return v[k]}):'Hello Maxy Cleaning,\n\nI would like a free estimate.\n\nName: '+v.name+'\nPhone: '+v.phone+'\nEmail: '+v.email+'\nCity: '+v.city+'\nService: '+v.service+'\nFrequency: '+v.freq+'\nAdd-ons: '+v.extras+'\n\nDetails:\n'+v.details+'\n\nThank you.';
 location.href='mailto:marodriguez@maxycleaningil.com?subject='+encodeURIComponent(T('Free estimate request')+' - '+v.service)+'&body='+encodeURIComponent(b);$('#fstat').textContent=T('Your request is ready. Send it from your email app. If it does not open, call (630) 345-8034.');}
 var payload={name:$('#nm').value,phone:$('#ph').value,email:$('#em').value,city:$('#ct').value,service:val('s'),frequency:val('f'),addons:AD.filter(function(v,i){return $('#a'+i).checked}),details:$('#dt').value,lang:lang,website:$('#hp').value};
 btn.disabled=true;$('#fstat').textContent=T('Sending...');
-fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){$('#fm').reset();sum();btn.disabled=false;$('#fstat').textContent=T('Thanks! We received your request and will contact you soon.')}).catch(function(){btn.disabled=false;fallback()});
+fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){track('generate_lead',{method:'form',service:payload.service});$('#fm').reset();sum();btn.disabled=false;$('#fstat').textContent=T('Thanks! We received your request and will contact you soon.')}).catch(function(){btn.disabled=false;fallback()});
 return false};
 $$('.sch button').forEach(function(b){b.onclick=function(){var r=$('input[name=f][value="'+b.dataset.f+'"]');if(r){r.checked=true;sum()}$$('.sch button').forEach(function(x){x.classList.toggle('on',x===b)});$('#contact').scrollIntoView({behavior:'smooth'})}});
 
