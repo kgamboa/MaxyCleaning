@@ -537,6 +537,11 @@ footer .soc a:hover,.soc button:hover{background:var(--purple);color:#fff;text-d
   <img class="slide on" src="img/hero-1-1200.webp" srcset="img/hero-1-640.webp 640w, img/hero-1-800.webp 800w, img/hero-1-1200.webp 1200w" sizes="100vw" width="1200" height="1600" alt="" fetchpriority="high" style="object-position:50% 45%">
   <img class="slide" src="img/hero-2-1200.webp" srcset="img/hero-2-640.webp 640w, img/hero-2-800.webp 800w, img/hero-2-1200.webp 1200w" sizes="100vw" width="1200" height="1600" alt="" loading="lazy" style="object-position:50% 55%">
   <img class="slide" src="img/hero-3-1200.webp" srcset="img/hero-3-640.webp 640w, img/hero-3-800.webp 800w, img/hero-3-1200.webp 1200w" sizes="100vw" width="1200" height="1600" alt="" loading="lazy" style="object-position:50% 60%">
+  <img class="slide" src="img/home-37.webp" width="675" height="900" alt="" loading="lazy" style="object-position:50% 55%">
+  <img class="slide" src="img/home-49.webp" width="675" height="900" alt="" loading="lazy" style="object-position:50% 50%">
+  <img class="slide" src="img/home-42.webp" width="675" height="900" alt="" loading="lazy" style="object-position:50% 55%">
+  <img class="slide" src="img/home-51.webp" width="675" height="900" alt="" loading="lazy" style="object-position:50% 50%">
+  <img class="slide" src="img/home-32.webp" width="675" height="900" alt="" loading="lazy" style="object-position:50% 45%">
  </div>
  <div class="wrap">
   <p class="eyebrow" id="eb">Clean Surroundings for Greater Peace of Mind</p>
@@ -548,7 +553,7 @@ footer .soc a:hover,.soc button:hover{background:var(--purple);color:#fff;text-d
   </div>
   <div class="pills rv d3"><span>5 years of experience</span><span>Free estimates</span><span>Se habla español</span></div>
  </div>
- <div class="hdots" role="group" aria-label="Hero slides"><button type="button" class="on" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button></div>
+ <div class="hdots" role="group" aria-label="Hero slides"><button type="button" class="on" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button><button type="button" aria-label="Slide 4"></button><button type="button" aria-label="Slide 5"></button><button type="button" aria-label="Slide 6"></button><button type="button" aria-label="Slide 7"></button><button type="button" aria-label="Slide 8"></button></div>
  <button class="harr hp" type="button" aria-label="Previous slide">‹</button><button class="harr hn" type="button" aria-label="Next slide">›</button>
  <div class="scrollhint" aria-hidden="true"></div>
 </div>
@@ -847,7 +852,7 @@ function T(x){return lang==='es'&&ES[x]?ES[x]:x}
 
 
 /* hero slideshow: headline + photo rotate together */
-var H=[['Clean Surroundings for Greater Peace of Mind','Clean Spaces, Comfortable Living'],['A Higher Standard of Clean','Making Every Corner Look Its Best'],['Quality Cleaning Tailored to Your Needs','Refreshing Spaces With Care and Precision']];
+var H=[['Clean Surroundings for Greater Peace of Mind','Clean Spaces, Comfortable Living'],['A Higher Standard of Clean','Making Every Corner Look Its Best'],['Quality Cleaning Tailored to Your Needs','Refreshing Spaces With Care and Precision'],['Clean Surroundings for Greater Peace of Mind','Clean Spaces, Comfortable Living'],['A Higher Standard of Clean','Making Every Corner Look Its Best'],['Quality Cleaning Tailored to Your Needs','Refreshing Spaces With Care and Precision'],['Clean Surroundings for Greater Peace of Mind','Clean Spaces, Comfortable Living'],['A Higher Standard of Clean','Making Every Corner Look Its Best']];
 var h1=$('#h1'),eb=$('#eb'),slides=$$('.slide'),dots=$$('.hdots button'),cur0=0,timer;
 function words(t){h1.textContent='';h1.setAttribute('aria-label',t);t.split(' ').forEach(function(w,i){var s=document.createElement('span');s.textContent=w+'\u00a0';s.setAttribute('aria-hidden','true');s.style.cssText='opacity:0;transform:translateY(30px);transition:all .8s '+(0.1+i*0.1)+'s cubic-bezier(.2,.7,.2,1)';h1.appendChild(s);requestAnimationFrame(function(){requestAnimationFrame(function(){s.style.opacity=1;s.style.transform='none'})})})}
 function go0(i){cur0=(i+H.length)%H.length;slides.forEach(function(e,j){e.classList.toggle('on',j===cur0)});dots.forEach(function(e,j){e.classList.remove('on');if(j===cur0){void e.offsetWidth;e.classList.add('on')}});eb.textContent=T(H[cur0][0]);words(T(H[cur0][1]));clearTimeout(timer);if(!reduce)timer=setTimeout(function(){go0(cur0+1)},6500)}
