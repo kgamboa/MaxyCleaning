@@ -40,7 +40,7 @@ export const pages = [
       ['Can you do the laundry and fold linens?', 'Laundry and folding is available as an add-on. Mention it when you request your free estimate.'],
       ['Which areas do you serve?', 'Naperville, Warrenville, St. Charles, Geneva and Aurora, Illinois.'],
     ],
-    es: ['Limpieza para Airbnb en Naperville, IL', 'Mantenemos tu renta a corto plazo lista para los huéspedes, con enfoque en limpieza, presentación y rapidez entre estancias. Atendemos Naperville, Warrenville, St. Charles, Geneva y Aurora. Se habla español: llama al (630) 345-8034 para un estimado gratis.'],
+    es: ['Limpieza para Airbnb en Naperville, IL', 'Mantenemos tu renta a corto plazo lista para los huéspedes, con enfoque en limpieza, presentación y rapidez entre estancias. Atendemos Naperville, Warrenville, St. Charles, Geneva y Aurora. Se habla español: llama al (630) 478-5239 para un estimado gratis.'],
   },
   {
     slug: 'apartment-cleaning-naperville-il',
@@ -67,7 +67,7 @@ export const pages = [
       ['Can I set up recurring apartment cleaning?', 'Yes. Weekly, every two weeks (bi-weekly) or monthly plans are available.'],
       ['Which towns do you serve?', 'Naperville, Warrenville, St. Charles, Geneva and Aurora, Illinois.'],
     ],
-    es: ['Limpieza de apartamentos en Naperville, IL', 'Ofrecemos limpieza de apartamentos en Naperville y alrededores: una sola vez, semanal, quincenal o mensual, y limpieza de mudanza (entrada y salida). Pide tu estimado gratis en español al (630) 345-8034.'],
+    es: ['Limpieza de apartamentos en Naperville, IL', 'Ofrecemos limpieza de apartamentos en Naperville y alrededores: una sola vez, semanal, quincenal o mensual, y limpieza de mudanza (entrada y salida). Pide tu estimado gratis en español al (630) 478-5239.'],
   },
   {
     slug: 'post-construction-cleaning-naperville-il',
@@ -91,10 +91,10 @@ export const pages = [
     faq: [
       ['When should post-construction cleaning happen?', 'After the builders or contractors have finished, so dust and debris are not tracked back in. Contact us with your timeline and we will plan the visit.'],
       ['Do you clean both homes and commercial spaces?', 'Yes. We clean residential and commercial spaces after construction and renovation.'],
-      ['How do I get an estimate?', 'Send the form on our website with the size of the space and your timeline, or call (630) 345-8034.'],
+      ['How do I get an estimate?', 'Send the form on our website with the size of the space and your timeline, or call (630) 478-5239.'],
       ['Which areas do you serve?', 'Naperville, Warrenville, St. Charles, Geneva and Aurora, Illinois.'],
     ],
-    es: ['Limpieza posconstrucción en Naperville, IL', 'Retiramos el polvo, los escombros y los residuos que deja la obra para que tu casa u oficina quede lista para usarse. Atendemos Naperville, Warrenville, St. Charles, Geneva y Aurora. Llama al (630) 345-8034 para un estimado gratis.'],
+    es: ['Limpieza posconstrucción en Naperville, IL', 'Retiramos el polvo, los escombros y los residuos que deja la obra para que tu casa u oficina quede lista para usarse. Atendemos Naperville, Warrenville, St. Charles, Geneva y Aurora. Llama al (630) 478-5239 para un estimado gratis.'],
   },
 ];
 
@@ -119,7 +119,7 @@ function render(p) {
   const service = {
     '@context': 'https://schema.org', '@type': 'Service', name: `${p.name} in Naperville, IL`, serviceType: p.name, url,
     description: p.desc,
-    provider: { '@type': 'LocalBusiness', name: 'Maxy Cleaning', url: SITE + '/', telephone: '+1-630-345-8034', address: { '@type': 'PostalAddress', addressLocality: 'Naperville', addressRegion: 'IL', postalCode: '60563', addressCountry: 'US' } },
+    provider: { '@type': 'LocalBusiness', name: 'Maxy Cleaning', url: SITE + '/', telephone: '+1-630-478-5239', address: { '@type': 'PostalAddress', addressLocality: 'Naperville', addressRegion: 'IL', postalCode: '60563', addressCountry: 'US' } },
     areaServed: CITIES.map((n) => ({ '@type': 'City', name: n })),
   };
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -151,7 +151,7 @@ ${ldTags}
 ${gaTag}
 </head>
 <body>
-<header><div class="wrap nav"><a href="/" aria-label="Maxy Cleaning, home"><img src="/img/logo.png" alt="Maxy Cleaning" width="140" height="52"></a><a class="btn" href="tel:+16303458034">(630) 345-8034</a></div></header>
+<header><div class="wrap nav"><a href="/" aria-label="Maxy Cleaning, home"><img src="/img/logo.png" alt="Maxy Cleaning" width="140" height="52"></a><a class="btn" href="tel:+16304785239">(630) 478-5239</a></div></header>
 <main>
 <div class="hero"><div class="wrap"><span class="lab">Maxy Cleaning · Naperville, IL 60563</span><h1>${esc(p.h1)}</h1><p>${esc(p.intro[0])}</p></div></div>
 <section><div class="wrap"><p>${esc(p.intro[1])}</p></div></section>
@@ -162,7 +162,7 @@ ${gaTag}
 <section class="cta"><div class="wrap"><h2>Get a free estimate</h2><p>Tell us about your space and we will prepare a free estimate. Pay by cash, check or Zelle.</p><a class="btn" href="/#contact">Request a free estimate</a></div></section>
 <section class="rel"><div class="wrap"><h2>More cleaning services</h2><a href="/">All cleaning services in Naperville, IL</a>${others.map((o) => `<a href="/${o.slug}">${esc(o.h1)}</a>`).join('')}</div></section>
 </main>
-<footer><div class="wrap">© Maxy Cleaning · <a href="tel:+16303458034">(630) 345-8034</a> · <a href="mailto:marodriguez@maxycleaningil.com">marodriguez@maxycleaningil.com</a></div></footer>
+<footer><div class="wrap">© Maxy Cleaning · <a href="tel:+16304785239">(630) 478-5239</a> · <a href="mailto:marodriguez@maxycleaningil.com">marodriguez@maxycleaningil.com</a></div></footer>
 </body>
 </html>
 `;
