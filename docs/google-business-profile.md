@@ -7,7 +7,7 @@ Por qué: en la captura de rankings, para "Airbnb Cleaning" en 60563 los primero
 2. Nombre: exactamente `Maxy Cleaning` (sin keywords extra; Google lo penaliza).
 3. Categoría principal: **House cleaning service**. Secundarias: **Commercial cleaning service**, **Cleaning service**, y las que apliquen entre las sugeridas (por ejemplo movimiento de mudanza o limpieza de construcción, si aparecen).
 4. Tipo de negocio: si no atienden clientes en una oficina, elige **negocio con área de servicio** y oculta la dirección. Área de servicio: Naperville, Warrenville, St. Charles, Geneva y Aurora (IL).
-5. Teléfono `(630) 345-8034`, sitio `https://maxycleaningil.com/`, horario lunes a sábado (domingo cerrado). Usa el mismo nombre, teléfono y datos que en el sitio.
+5. Teléfono `(630) 478-5239`, sitio `https://maxycleaningil.com/`, horario lunes a sábado (domingo cerrado). Usa el mismo nombre, teléfono y datos que en el sitio.
 6. Verificación: Google pide un código por teléfono, correo o video. Hay que completarla para que la ficha aparezca.
 
 ## Después de verificar
