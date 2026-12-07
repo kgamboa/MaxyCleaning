@@ -162,7 +162,7 @@ ${gaTag}
 <section class="cta"><div class="wrap"><h2>Get a free estimate</h2><p>Tell us about your space and we will prepare a free estimate. Pay by cash, check or Zelle.</p><a class="btn" href="/#contact">Request a free estimate</a></div></section>
 <section class="rel"><div class="wrap"><h2>More cleaning services</h2><a href="/">All cleaning services in Naperville, IL</a>${others.map((o) => `<a href="/${o.slug}">${esc(o.h1)}</a>`).join('')}</div></section>
 </main>
-<footer><div class="wrap">© Maxy Cleaning · <a href="tel:+16304785239">(630) 478-5239</a> · <a href="mailto:marodriguez@maxycleaningil.com">marodriguez@maxycleaningil.com</a></div></footer>
+<footer><div class="wrap">© Maxy Cleaning · <a href="tel:+16304785239">(630) 478-5239</a> · <a href="mailto:marodriguez@maxy-clean.com">marodriguez@maxy-clean.com</a></div></footer>
 </body>
 </html>
 `;
