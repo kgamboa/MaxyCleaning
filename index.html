@@ -125,6 +125,10 @@ h2{font:400 clamp(2rem,4.5vw,3.2rem)/1.15 var(--serif);margin:10px 0 16px}
 .tab.on{background:var(--purple);border-color:var(--purple);color:#fff}
 .panel{margin-top:26px;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;min-height:340px;overflow:hidden}
 .panel .ph{background:var(--night) center/cover;min-height:260px;transition:opacity .4s}
+.panel .ph.grid{display:grid;gap:3px;grid-template-columns:1fr 1fr;animation:none}
+.panel .ph.grid.n4{grid-template-rows:1fr 1fr}
+.panel .ph.grid i{background:var(--night) center/cover}
+@media(max-width:600px){.panel .ph.grid.n4{grid-template-rows:1fr}.panel .ph.grid.n4 i:nth-child(n+3){display:none}}
 .panel .tx{padding:44px 40px;display:flex;flex-direction:column;justify-content:center;animation:fade .5s}
 .panel h3{font:400 2rem var(--serif);margin-bottom:12px}
 .panel p{color:var(--mut);margin-bottom:22px}
@@ -1005,8 +1009,9 @@ var SV=[
  {k:'Airbnb',u:'/airbnb-cleaning-naperville-il',ut:'Airbnb cleaning in Naperville',t:'Airbnb cleaning',p:'Property owners and hosts rely on us to keep short-term rentals consistently prepared for guests, with a focus on cleanliness, presentation and turnaround efficiency.',l:['Guest-ready presentation','Fast turnaround','Recurring turnovers']},
  {k:'Post-construction',u:'/post-construction-cleaning-naperville-il',ut:'Post-construction cleaning in Naperville',t:'Post-construction cleaning',p:'Newly built or renovated spaces receive special attention. We remove dust, debris and residue left behind after building work so the space is fully ready for use.',l:['Dust and debris removal','Residue cleanup','Space ready for use']}
 ];
-var tabs=$('#tabs'),panel=$('#panel'),K=['home-37','store-aisle','home-49','home-48','home-60','site-floor'];function pic(i){var e=document.querySelector('[data-k="'+K[i]+'"]');return e?e.src:''}
-var curTab=0;function show(i){curTab=i;$$('.tab').forEach(function(t,j){t.classList.toggle('on',i===j);t.setAttribute('aria-selected',i===j)});var s=SV[i];panel.innerHTML='<div class="ph" style="background-image:url('+pic(i)+')"></div><div class="tx"><h3>'+T(s.t)+'</h3><p>'+T(s.p)+'</p><ul>'+s.l.map(function(x){return'<li>'+T(x)+'</li>'}).join('')+'</ul><div><a class="btn dark" href="#contact" data-pick="'+i+'">'+T('Request this service')+'</a>'+(s.u?' <a class="more" href="'+s.u+'">'+T(s.ut)+' →</a>':'')+'</div></div>'}
+var tabs=$('#tabs'),panel=$('#panel'),K=['home-37',['commercial-store-aisle-1','commercial-store-aisle-2','commercial-store-floor','commercial-store-shelving'],'home-49','home-48','home-60',['post-construction-floor','post-construction-store']];function pic(i){var e=document.querySelector('[data-k="'+K[i]+'"]');return e?e.src:''}
+function ph(i){var k=K[i];if(typeof k=='string')return'<div class="ph" style="background-image:url('+pic(i)+')"></div>';return'<div class="ph grid n'+k.length+'">'+k.map(function(n){return'<i style="background-image:url(img/'+n+'-480.webp)"></i>'}).join('')+'</div>'}
+var curTab=0;function show(i){curTab=i;$$('.tab').forEach(function(t,j){t.classList.toggle('on',i===j);t.setAttribute('aria-selected',i===j)});var s=SV[i];panel.innerHTML=ph(i)+'<div class="tx"><h3>'+T(s.t)+'</h3><p>'+T(s.p)+'</p><ul>'+s.l.map(function(x){return'<li>'+T(x)+'</li>'}).join('')+'</ul><div><a class="btn dark" href="#contact" data-pick="'+i+'">'+T('Request this service')+'</a>'+(s.u?' <a class="more" href="'+s.u+'">'+T(s.ut)+' →</a>':'')+'</div></div>'}
 SV.forEach(function(s,i){var b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');b.textContent=T(s.k);b.onclick=function(){show(i)};tabs.appendChild(b)});
 show(0);
 panel.addEventListener('click',function(e){var a=e.target.closest('[data-pick]');if(a){var r=$('#cs input[value="'+SV[+a.dataset.pick].k+'"]');if(r){r.checked=true;sum()}}});
