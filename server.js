@@ -9,6 +9,7 @@ import {
   insertReview, countPendingReviews, listPublicReviews, listAllReviews, setReviewStatus, deleteReview,
 } from './lib/db.js';
 import { notifyAll, notifyNewReview } from './lib/notify.js';
+import { payInfo } from './lib/pay.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -95,6 +96,12 @@ export function createApp() {
   };
 
   app.get('/healthz', (_req, res) => res.json({ ok: true }));
+
+  // Zelle details are loaded on demand (button in the Pay section), never in the HTML
+  app.get('/api/pay', (_req, res) => {
+    res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+    res.json(payInfo());
+  });
 
   app.post('/api/leads', async (req, res) => {
     if (req.body?.website) return res.json({ ok: true }); // honeypot: pretend success
