@@ -326,6 +326,8 @@ footer a:hover{color:#fff;text-decoration:underline}
 .soc{display:flex;flex-wrap:wrap;gap:8px}
 footer .soc a,.soc button{display:inline-block;margin:0;padding:8px 14px;border-radius:999px;background:var(--night-2);border:1px solid #3a2f4b;color:#e0dbe8;font:700 .78rem var(--lab);letter-spacing:.06em;cursor:pointer;text-decoration:none}
 footer .soc a:hover,.soc button:hover{background:var(--purple);color:#fff;text-decoration:none}
+.soc span.dis{display:inline-block;margin:0;padding:8px 14px;border-radius:999px;background:var(--night-2);border:1px solid #3a2f4b;color:#e0dbe8;font:700 .78rem var(--lab);letter-spacing:.06em;opacity:.45;cursor:not-allowed}
+.soc svg{vertical-align:-2px;margin-right:6px}
 /* form honeypot */
 .hpot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* payments */
@@ -417,7 +419,8 @@ footer .soc a:hover,.soc button:hover{background:var(--purple);color:#fff;text-d
  "telephone": "+1-630-478-5239",
  "email": "marodriguez@maxycleaningil.com",
  "sameAs": [
-  "https://www.facebook.com/profile.php?id=61597462945077"
+  "https://www.facebook.com/profile.php?id=61597462945077",
+  "https://www.instagram.com/maxycleaning"
  ],
  "address": {
   "@type": "PostalAddress",
@@ -1006,7 +1009,7 @@ window.SOCIAL={
  nextdoor:'',     /* https://nextdoor.com/pages/your-business */
  google:'',       /* Google Business Profile link, e.g. https://g.page/r/XXXX */
  whatsapp:'16304785239',     /* digits only with country code, e.g. 16304785239 (adds a "WhatsApp" button) */
- messenger:''     /* Facebook page username, e.g. MaxyCleaning (adds a "Messenger" button) */
+ messenger:'1566464603197338'     /* Facebook Page ID (m.me/1566464603197338) - username MaxyCleaning is not available yet */
 };
 /* ===== END SOCIAL SETTINGS ===== */
 
@@ -1130,9 +1133,12 @@ document.addEventListener('click',function(e){
 },true);
 /* social links, share buttons, sameAs */
 (function(){
- var S=window.SOCIAL||{},soc=$('#soc'),share=$('#share'),NAMES=[['facebook','Facebook'],['instagram','Instagram'],['tiktok','TikTok'],['youtube','YouTube'],['yelp','Yelp'],['nextdoor','Nextdoor'],['google','Google Business']];
+ var S=window.SOCIAL||{},soc=$('#soc'),share=$('#share'),NAMES=[['facebook','Facebook'],['instagram','Instagram'],['whatsapp','WhatsApp'],['messenger','Messenger'],['google','Google Business'],['yelp','Yelp'],['tiktok','TikTok'],['youtube','YouTube'],['nextdoor','Nextdoor']];
  var urls=[],FBI='<svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-right:6px"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>';
- NAMES.forEach(function(n){var u=S[n[0]];if(!u)return;urls.push(u);var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='me noopener';a.textContent=n[1];if(n[0]==='facebook')a.insertAdjacentHTML('afterbegin',FBI);soc.appendChild(a)});
+ var IGI='<svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:6px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+ var ICONS={facebook:FBI,instagram:IGI,whatsapp:'\uD83D\uDCAC ',messenger:'\uD83D\uDCAC ',google:'G ',yelp:'\u2605 ',tiktok:'\u266A ',youtube:'\u25B6 ',nextdoor:'\u2302 '};
+ function socUrl(k){if(k==='whatsapp'&&S.whatsapp)return 'https://wa.me/'+String(S.whatsapp).replace(/\D/g,'');if(k==='messenger'&&S.messenger)return 'https://m.me/'+S.messenger;return S[k]||''}
+ NAMES.forEach(function(n){var u=socUrl(n[0]);if(n[0]!=='whatsapp'&&n[0]!=='messenger'&&u)urls.push(u);var el;if(u){el=document.createElement('a');el.href=u;el.target='_blank';el.rel='me noopener'}else{el=document.createElement('span');el.className='dis';el.setAttribute('aria-disabled','true');el.title='Coming soon / Próximamente'}el.innerHTML=(ICONS[n[0]]||'')+n[1];soc.appendChild(el)});
  if(!urls.length){soc.hidden=true;$('#socH').hidden=true}
  var contact=$('.contact');
  function ci(href,icon,label,text){var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.innerHTML='<span>'+icon+'</span><span><small>'+label+'</small>'+text+'</span>';contact.appendChild(a)}
