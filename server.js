@@ -3,8 +3,12 @@ import compression from 'compression';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { initDb, insertLead, setNotifyStatus } from './lib/db.js';
-import { notifyAll } from './lib/notify.js';
+import crypto from 'node:crypto';
+import {
+  initDb, insertLead, setNotifyStatus,
+  insertReview, countPendingReviews, listPublicReviews, listAllReviews, setReviewStatus, deleteReview,
+} from './lib/db.js';
+import { notifyAll, notifyNewReview } from './lib/notify.js';
 import { payInfo } from './lib/pay.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -27,6 +31,51 @@ export function validateLead(body = {}) {
   if (l.phone.replace(/\D/g, '').length < 7) return { error: 'bad_phone' };
   if (l.email && !/^\S+@\S+\.\S+$/.test(l.email)) return { error: 'bad_email' };
   return { lead: l };
+}
+
+export const REVIEW_SERVICES = [
+  'Home cleaning', 'Apartment cleaning', 'Deep cleaning', 'Office cleaning',
+  'Move-in / move-out', 'Airbnb', 'Post-construction', 'Home organizing',
+];
+
+export function validateReview(body = {}) {
+  const r = {
+    name: clean(body.name, 60).replace(/\s+/g, ' '),
+    service: REVIEW_SERVICES.includes(body.service) ? body.service : '',
+    stars: Math.round(Number(body.stars)),
+    text: clean(body.text, 1200).replace(/\n{3,}/g, '\n\n'),
+    lang: body.lang === 'es' ? 'es' : 'en',
+  };
+  if (!r.name || !r.text) return { error: 'missing_fields' };
+  if (!(r.stars >= 1 && r.stars <= 5)) return { error: 'bad_stars' };
+  if (r.text.length < 10) return { error: 'too_short' };
+  return { review: r };
+}
+
+const sha = (s) => crypto.createHash('sha256').update(String(s)).digest();
+
+/** HTTP Basic auth against ADMIN_PASSWORD (any user name). Disabled if the variable is not set. */
+function adminAuth() {
+  const fails = new Map();
+  return (req, res, next) => {
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    res.set('Cache-Control', 'no-store');
+    const pass = process.env.ADMIN_PASSWORD;
+    if (!pass) return res.status(503).type('text').send('Admin disabled: set ADMIN_PASSWORD in Railway.');
+    const now = Date.now();
+    const f = (fails.get(req.ip) || []).filter((t) => now - t < 900_000);
+    if (f.length >= 10) return res.status(429).type('text').send('Demasiados intentos. Espera 15 minutos.');
+    const [scheme, b64] = (req.get('authorization') || '').split(' ');
+    const given = scheme === 'Basic' && b64 ? Buffer.from(b64, 'base64').toString().split(':').slice(1).join(':') : null;
+    if (given !== null && crypto.timingSafeEqual(sha(given), sha(pass))) return next();
+    if (given !== null) {
+      f.push(now);
+      fails.set(req.ip, f);
+      if (fails.size > 5000) fails.clear();
+    }
+    res.set('WWW-Authenticate', 'Basic realm="Maxy Cleaning admin", charset="UTF-8"');
+    res.status(401).type('text').send('Se requiere contraseña.');
+  };
 }
 
 export function createApp() {
@@ -76,6 +125,76 @@ export function createApp() {
     } catch (e) {
       console.error(`lead ${row.id} notify crashed`, e);
     }
+  });
+
+  // ---- client reviews: public form stores as 'pending'; only approved ones are shown ----
+  const reviewHits = new Map(); // 3 reviews / hour / IP
+  const reviewLimited = (ip) => {
+    const now = Date.now();
+    const arr = (reviewHits.get(ip) || []).filter((t) => now - t < 3_600_000);
+    arr.push(now);
+    reviewHits.set(ip, arr);
+    if (reviewHits.size > 5000) reviewHits.clear();
+    return arr.length > 3;
+  };
+
+  app.get('/api/reviews', async (_req, res) => {
+    try {
+      const rows = await listPublicReviews();
+      res.set('Cache-Control', 'public, max-age=60');
+      res.json({ ok: true, reviews: rows.map(({ id, name, service, stars, text, lang }) => ({ id, name, service, stars, text, lang })) });
+    } catch (e) {
+      console.error('listPublicReviews failed', e);
+      res.status(500).json({ ok: false, error: 'db' });
+    }
+  });
+
+  app.post('/api/reviews', async (req, res) => {
+    if (req.body?.website) return res.status(201).json({ ok: true }); // honeypot
+    if (Number(req.body?.t) > 0 && Number(req.body.t) < 3000) return res.status(201).json({ ok: true }); // filled too fast = bot
+    if (reviewLimited(req.ip)) return res.status(429).json({ ok: false, error: 'rate_limited' });
+    const { review, error } = validateReview(req.body);
+    if (error) return res.status(400).json({ ok: false, error });
+    review.userAgent = clean(req.get('user-agent'), 300);
+    let row;
+    try {
+      if ((await countPendingReviews()) >= 300) return res.status(503).json({ ok: false, error: 'queue_full' });
+      row = await insertReview(review);
+    } catch (e) {
+      console.error('insertReview failed', e);
+      return res.status(500).json({ ok: false, error: 'db' });
+    }
+    res.status(201).json({ ok: true });
+    await notifyNewReview(review, row.id);
+  });
+
+  // ---- admin panel (password in ADMIN_PASSWORD env var) ----
+  const auth = adminAuth();
+  app.get('/admin', auth, (_req, res) => res.sendFile(path.join(root, 'admin', 'index.html')));
+  app.get('/api/admin/reviews', auth, async (_req, res) => {
+    try {
+      res.json({ ok: true, reviews: await listAllReviews() });
+    } catch (e) {
+      console.error('listAllReviews failed', e);
+      res.status(500).json({ ok: false, error: 'db' });
+    }
+  });
+  app.post('/api/admin/reviews/:id', auth, async (req, res) => {
+    const id = Number(req.params.id);
+    const status = req.body?.status;
+    if (!Number.isSafeInteger(id) || !['pending', 'approved', 'hidden'].includes(status)) {
+      return res.status(400).json({ ok: false, error: 'bad_request' });
+    }
+    if (req.get('x-requested-with') !== 'maxy-admin') return res.status(403).json({ ok: false, error: 'csrf' });
+    const ok = await setReviewStatus(id, status).catch(() => null);
+    res.status(ok ? 200 : ok === false ? 404 : 500).json({ ok: !!ok });
+  });
+  app.delete('/api/admin/reviews/:id', auth, async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id)) return res.status(400).json({ ok: false, error: 'bad_request' });
+    if (req.get('x-requested-with') !== 'maxy-admin') return res.status(403).json({ ok: false, error: 'csrf' });
+    const ok = await deleteReview(id).catch(() => null);
+    res.status(ok ? 200 : ok === false ? 404 : 500).json({ ok: !!ok });
   });
 
   app.get('/', (_req, res) => res.sendFile(path.join(root, 'index.html'), { maxAge: '5m' }));
