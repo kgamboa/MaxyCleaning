@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Reseñas · Panel Maxy Cleaning</title>
+<style>
+:root{--purple:#6b4fa3;--night:#1d1628;--mut:#6b6575;--ok:#2e7d4f;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f4fa;color:#221c2b}
+header{background:var(--night);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.2rem}header p{margin:4px 0 0;color:#cfc8dc;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:2px solid #d9d0ea;background:#fff;padding:8px 14px;border-radius:999px;font:600 .9rem inherit;cursor:pointer;color:inherit}
+.tabs button.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.tabs b{margin-left:6px;opacity:.8}
+.card{background:#fff;border:1px solid #e4def0;border-left:5px solid #d9d0ea;border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.card.pending{border-left-color:#e0a800}.card.approved{border-left-color:var(--ok)}.card.hidden{border-left-color:#999}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.stars{color:#d9a400;letter-spacing:.1em}
+.meta{color:var(--mut);font-size:.85rem}
+.txt{white-space:pre-wrap;margin:10px 0 14px;word-break:break-word}
+.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:6px;background:#eee}
+.tag.pending{background:#fff3cd;color:#7a5b00}.tag.approved{background:#dff3e6;color:var(--ok)}.tag.hidden{background:#eee;color:#555}
+.act{display:flex;gap:8px;flex-wrap:wrap}
+.act button{border:0;padding:9px 14px;border-radius:8px;font:600 .9rem inherit;cursor:pointer;min-height:40px}
+.a-ok{background:var(--ok);color:#fff}.a-hide{background:#e9e6ef;color:#333}.a-del{background:#fff;color:var(--bad);border:1px solid var(--bad)!important}
+.empty{color:var(--mut);text-align:center;padding:40px 0}
+#msg{min-height:1.5em;color:var(--bad)}
+a{color:var(--purple)}
+</style>
+</head>
+<body>
+<header><h1>Reseñas de clientes</h1><p>Solo las <b>aprobadas</b> aparecen en la página. <a href="/#reviews" style="color:#cdbfe8">Ver página</a></p></header>
+<main>
+ <div class="tabs" id="tabs"></div>
+ <p id="msg" role="status"></p>
+ <div id="list"><p class="empty">Cargando…</p></div>
+</main>
+<script>
+(function(){
+var ST={pending:'Pendientes',approved:'Aprobadas',hidden:'Ocultas',all:'Todas'},
+    ONE={pending:'Pendiente',approved:'Aprobada',hidden:'Oculta'},
+    cur='pending',data=[];
+var $=function(s){return document.querySelector(s)};
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function api(method,url,body){
+ return fetch(url,{method:method,credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'maxy-admin'},body:body?JSON.stringify(body):undefined})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
+}
+function load(){
+ api('GET','/api/admin/reviews').then(function(j){data=j.reviews;$('#msg').textContent='';render()})
+  .catch(function(e){$('#msg').textContent='No se pudieron cargar las reseñas ('+e.message+').'});
+}
+function render(){
+ var tabs=$('#tabs');tabs.textContent='';
+ Object.keys(ST).forEach(function(k){
+  var n=k==='all'?data.length:data.filter(function(r){return r.status===k}).length;
+  var b=el('button',k===cur?'on':'',ST[k]);b.appendChild(el('b',null,n));b.onclick=function(){cur=k;render()};tabs.appendChild(b);
+ });
+ var L=$('#list');L.textContent='';
+ var rows=data.filter(function(r){return cur==='all'||r.status===cur});
+ if(!rows.length){L.appendChild(el('p','empty',cur==='pending'?'No hay reseñas pendientes.':'No hay reseñas aquí.'));return}
+ rows.forEach(function(r){
+  var c=el('div','card '+r.status),top=el('div','top'),left=el('div');
+  var s=el('span','stars','★★★★★'.slice(0,r.stars)+'☆☆☆☆☆'.slice(0,5-r.stars));s.setAttribute('aria-label',r.stars+' de 5');
+  left.appendChild(s);left.appendChild(document.createTextNode(' '));left.appendChild(el('b',null,r.name));
+  top.appendChild(left);top.appendChild(el('span','tag '+r.status,ONE[r.status]));c.appendChild(top);
+  c.appendChild(el('div','meta',[r.service||'Sin servicio',new Date(r.created_at).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'}),r.lang==='es'?'Español':'Inglés','#'+r.id].join(' · ')));
+  c.appendChild(el('p','txt',r.text));
+  var a=el('div','act');
+  if(r.status!=='approved')a.appendChild(btn('Aprobar y publicar','a-ok',function(){set(r,'approved')}));
+  if(r.status!=='hidden')a.appendChild(btn(r.status==='approved'?'Ocultar de la página':'Ocultar','a-hide',function(){set(r,'hidden')}));
+  a.appendChild(btn('Borrar','a-del',function(){if(confirm('¿Borrar para siempre la reseña de '+r.name+'?'))del(r)}));
+  c.appendChild(a);L.appendChild(c);
+ });
+}
+function btn(t,c,f){var b=el('button',c,t);b.type='button';b.onclick=f;return b}
+function set(r,st){api('POST','/api/admin/reviews/'+r.id,{status:st}).then(function(){r.status=st;render()}).catch(function(e){$('#msg').textContent='No se pudo guardar ('+e.message+').'})}
+function del(r){api('DELETE','/api/admin/reviews/'+r.id).then(function(){data=data.filter(function(x){return x!==r});render()}).catch(function(e){$('#msg').textContent='No se pudo borrar ('+e.message+').'})}
+load();
+})();
+</script>
+</body>
+</html>
