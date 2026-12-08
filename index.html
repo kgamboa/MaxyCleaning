@@ -178,7 +178,8 @@ h2{font:400 clamp(2rem,4.5vw,3.2rem)/1.15 var(--serif);margin:10px 0 16px}
 .track::-webkit-scrollbar{display:none}
 .track.drag{cursor:grabbing;scroll-snap-type:none}
 .track img{flex:0 0 min(300px,72vw);min-width:0;aspect-ratio:3/4;height:auto;object-fit:contain;scroll-snap-align:start;background:var(--lav-2);transition:transform .4s,filter .4s,opacity .6s ease;filter:saturate(.9);user-select:none;-webkit-user-drag:none;cursor:zoom-in}
-@media(min-width:901px){.track img{flex-basis:calc((min(100vw,1140px) - 48px - 54px)/4)}}
+.track img.wide{flex-basis:min(533px,92vw);aspect-ratio:4/3;align-self:center}
+@media(min-width:901px){.track img{flex-basis:calc((min(100vw,1140px) - 48px - 54px)/4)}.track img.wide{flex-basis:calc((min(100vw,1140px) - 48px - 54px)/4*16/9)}}
 .track img:hover{transform:scale(1.03);filter:saturate(1.15)}
 .js .track img{opacity:0;transform:translateX(40px)}
 .js .track.in img{opacity:1;transform:none}
@@ -740,17 +741,23 @@ footer .soc a:hover,.soc button:hover{background:var(--purple);color:#fff;text-d
   <div class="track">
    <img src="img/home-37.webp" data-k="home-37" alt="Living room with a plush rug and polished hardwood floors" loading="lazy" width="300" height="400">
    <img src="img/living-room-glass-table.webp" data-k="glass-table" alt="Living room with leather sofas, sparkling glass coffee table and clean rug" loading="lazy" width="300" height="400">
+   <img src="img/living-room-cream-leather-set.webp" data-k="cream-set" class="wide" alt="Living room with cream leather sofas, glass coffee tables and gleaming hardwood floor" loading="lazy" width="400" height="300">
    <img src="img/home-43.webp" data-k="home-43" alt="Sitting room with tidy furniture and a fluffy rug" loading="lazy" width="300" height="400">
+   <img src="img/living-room-cream-leather-sofa.webp" data-k="cream-sofa" class="wide" alt="Cream leather sofa with fresh pillows on a clean hardwood floor" loading="lazy" width="400" height="300">
    <img src="img/home-42.webp" data-k="home-42" alt="Dining room with polished wood floors, ready to host" loading="lazy" width="300" height="400">
    <img src="img/home-51.webp" data-k="home-51" alt="Bright sunroom with clean tile floors" loading="lazy" width="300" height="400">
+   <img src="img/living-room-cream-loveseat.webp" data-k="cream-loveseat" class="wide" alt="Cream leather loveseat and polished hardwood floor by the window" loading="lazy" width="400" height="300">
    <img src="img/gallery-23.webp" data-k="living-floor" alt="Living room floor with a mirror shine" loading="lazy" width="300" height="400">
    <img src="img/dining-room-hardwood.webp" data-k="dining-hardwood" alt="Dining room with upholstered chairs and polished hardwood floor" loading="lazy" width="300" height="400">
    <img src="img/living-room-sofa.webp" data-k="leather-sofa" alt="Leather sofa on a clean, light hardwood floor" loading="lazy" width="300" height="400">
+   <img src="img/brown-leather-reclining-loveseat.webp" data-k="brown-recliner" class="wide" alt="Brown leather reclining loveseat with cup holders, wiped down and clean" loading="lazy" width="400" height="300">
    <img src="img/jeep-bar-tile-floor.webp" data-k="jeep-bar" alt="Jeep-style bar table on a freshly cleaned marble tile floor" loading="lazy" width="300" height="400">
+   <img src="img/living-room-cream-sofas-glass-table.webp" data-k="cream-sofas-table" class="wide" alt="Cream leather sofas and sparkling glass coffee table in a tidy living room" loading="lazy" width="400" height="300">
    <img src="img/gallery-22.webp" data-k="dining" alt="Dining nook and rug, ready to enjoy" loading="lazy" width="300" height="400">
    <img src="img/gallery-24.webp" data-k="mantel" alt="Fireplace and mantel, dusted and tidy" loading="lazy" width="300" height="400">
    <img src="img/home-12.webp" data-k="home-12" alt="Fireplace nook and hardwood floor, dusted and polished" loading="lazy" width="300" height="400">
    <img src="img/gallery-26.webp" data-k="tv-console" alt="TV area and console, dust-free" loading="lazy" width="300" height="400">
+   <img src="img/cream-leather-sofa-detail.webp" data-k="cream-sofa-detail" class="wide" alt="Close-up of a clean cream leather sofa and shining hardwood floor" loading="lazy" width="400" height="300">
    <img src="img/living-room-recliner-hardwood-floor.webp?v=2" data-k="recliner-living-room" alt="Living room with recliner and clean, shining hardwood floor" loading="lazy" width="300" height="400">
    <img src="img/hardwood-floor-dining-room-1.webp?v=2" data-k="dining-chairs-floor" alt="Hardwood floor and dining chairs in a home after house cleaning" loading="lazy" width="300" height="400">
    <img src="img/hardwood-floor-dining-room-2.webp?v=2" data-k="dining-floor-sheen" alt="Polished hardwood floor in a dining room, house cleaning result" loading="lazy" width="300" height="400">
