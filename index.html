@@ -47,7 +47,7 @@
 html{scroll-behavior:smooth}
 body{font:300 17px/1.7 var(--sans);color:var(--ink);background:var(--bg);overflow-x:hidden}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 #bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--purple),var(--purple-2));z-index:100}
 
@@ -1241,6 +1241,14 @@ function setOn(){$$('#lang button').forEach(function(b){var o=b.dataset.l===lang
 $$('#lang button').forEach(function(b){b.onclick=function(){if(lang===b.dataset.l)return;lang=b.dataset.l;try{localStorage.setItem('mx-lang',lang)}catch(e){}applyLang()}});
 if(lang==='es')applyLang();else setOn();
 })();
+
+/* Image protection: deterrent only (not absolute). Blocks right-click-save
+   and dragging of images only; screenshots, view-source and DevTools can
+   still copy them. Gallery tap-to-enlarge and all copy buttons still work.
+   Protección de imágenes: solo disuasoria, no absoluta. */
+document.addEventListener('contextmenu',function(e){if(e.target.closest('img'))e.preventDefault();});
+document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault();});
+document.querySelectorAll('img').forEach(function(im){im.draggable=false;});
 </script>
 </body>
 </html>
