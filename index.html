@@ -1103,6 +1103,7 @@ var renderReviews=function(){};
    var f=document.createElement('footer'),av=document.createElement('span');av.className='av';av.setAttribute('aria-hidden','true');av.textContent=r.name.trim().charAt(0).toUpperCase();
    var who=document.createElement('figcaption'),b=document.createElement('b');b.textContent=r.name;who.appendChild(b);
    if(r.service){var sm=document.createElement('small');sm.textContent=T(r.service);who.appendChild(sm)}
+   if(r.date){var dm=document.createElement('small');var MN=lang==='es'?['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];var dp=String(r.date).split('-');dm.textContent=(MN[+dp[1]-1]||'')+' '+dp[0];who.appendChild(dm)}
    f.appendChild(av);f.appendChild(who);c.appendChild(st);c.appendChild(q);c.appendChild(f);g.appendChild(c);
   });
  };
