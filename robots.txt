@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /admin
 
-Sitemap: https://maxycleaningil.com/sitemap.xml
+Sitemap: https://www.maxycleaningil.com/sitemap.xml
