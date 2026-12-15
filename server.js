@@ -198,7 +198,7 @@ export function createApp() {
   });
 
   app.get('/', (_req, res) => res.sendFile(path.join(root, 'index.html'), { maxAge: '5m' }));
-  for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt']) {
+  for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'google1806e1fc32fb7971.html']) {
     app.get('/' + f, (_req, res) => res.sendFile(path.join(root, f)));
   }
   // dedicated service pages: /airbnb-cleaning-naperville-il -> pages/airbnb-cleaning-naperville-il.html
