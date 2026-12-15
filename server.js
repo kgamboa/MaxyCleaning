@@ -142,7 +142,7 @@ export function createApp() {
     try {
       const rows = await listPublicReviews();
       res.set('Cache-Control', 'public, max-age=60');
-      res.json({ ok: true, reviews: rows.map(({ id, name, service, stars, text, lang }) => ({ id, name, service, stars, text, lang })) });
+      res.json({ ok: true, reviews: rows.map(({ id, name, service, stars, text, lang, created_at }) => ({ id, name, service, stars, text, lang, date: created_at ? new Date(created_at).toISOString().slice(0, 7) : null })) });
     } catch (e) {
       console.error('listPublicReviews failed', e);
       res.status(500).json({ ok: false, error: 'db' });
