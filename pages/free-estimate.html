@@ -122,7 +122,7 @@ var b='Hello Maxy Cleaning,\n\nI would like a free estimate.\n\nName: '+v.name+'
 location.href='mailto:marodriguez@maxycleaningil.com?subject='+encodeURIComponent('Free estimate request - '+v.service)+'&body='+encodeURIComponent(b);$('#fstat').textContent='Your request is ready. Send it from your email app. If it does not open, call (630) 478-5239.';}
 var payload={name:$('#nm').value,phone:$('#ph').value,email:$('#em').value,city:$('#ct').value,service:val('s'),frequency:val('f'),addons:AD.filter(function(v,i){return $('#a'+i).checked}),details:$('#dt').value,lang:'en',website:$('#hp').value};
 btn.disabled=true;$('#fstat').textContent='Sending...';
-fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){track('generate_lead',{method:'form',service:payload.service,page:'free-estimate'});$('#fm').reset();sum();btn.disabled=false;$('#fstat').textContent='Thanks! We received your request and will contact you soon.'}).catch(function(){btn.disabled=false;fallback()});
+fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){var done=false;function goThanks(){if(done)return;done=true;location.href='/thank-you'}track('generate_lead',{method:'form',service:payload.service,page:'free-estimate',event_callback:goThanks,event_timeout:800});setTimeout(goThanks,900);$('#fstat').textContent='Thanks! We received your request and will contact you soon.'}).catch(function(){btn.disabled=false;fallback()});
 return false};
 })();
 </script>
