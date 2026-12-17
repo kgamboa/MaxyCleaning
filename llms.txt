@@ -11,9 +11,20 @@
 - Post-construction cleaning
 - Home organizing and add-ons (inside oven, inside refrigerator, interior windows, inside cabinets, laundry and folding)
 
+## Pages
+- Services overview: https://www.maxycleaningil.com/services
+- About: https://www.maxycleaningil.com/about
+- Photo gallery: https://www.maxycleaningil.com/gallery
+- Client reviews: https://www.maxycleaningil.com/testimonials
+- Contact: https://www.maxycleaningil.com/contact
+
 ## Service pages
-- Airbnb cleaning: https://www.maxycleaningil.com/airbnb-cleaning-naperville-il
+- House cleaning: https://www.maxycleaningil.com/home-cleaning-naperville-il
+- Deep cleaning: https://www.maxycleaningil.com/deep-cleaning-naperville-il
+- Office cleaning: https://www.maxycleaningil.com/office-cleaning-naperville-il
+- Move-in / move-out cleaning: https://www.maxycleaningil.com/move-in-out-cleaning-naperville-il
 - Apartment cleaning: https://www.maxycleaningil.com/apartment-cleaning-naperville-il
+- Airbnb cleaning: https://www.maxycleaningil.com/airbnb-cleaning-naperville-il
 - Post-construction cleaning: https://www.maxycleaningil.com/post-construction-cleaning-naperville-il
 
 ## Plans and payment
