@@ -121,7 +121,8 @@ export function createApp() {
     try {
       const r = await notifyAll(lead, row.id);
       await setNotifyStatus(row.id, r);
-      if (r.error) console.error(`lead ${row.id} notify issues:`, r.error);
+      if (r.email !== 'sent') console.error(`lead ${row.id} email notification not sent (status: ${r.email})${r.error ? `: ${r.error}` : ''}`);
+      else if (r.error) console.error(`lead ${row.id} notify issues:`, r.error);
     } catch (e) {
       console.error(`lead ${row.id} notify crashed`, e);
     }
@@ -165,7 +166,9 @@ export function createApp() {
       return res.status(500).json({ ok: false, error: 'db' });
     }
     res.status(201).json({ ok: true });
-    await notifyNewReview(review, row.id);
+    // notify after responding; a mail failure never blocks the submission
+    const notifyStatus = await notifyNewReview(review, row.id);
+    if (notifyStatus !== 'sent') console.error(`review ${row.id} email notification not sent (status: ${notifyStatus})`);
   });
 
   // ---- admin panel (password in ADMIN_PASSWORD env var) ----
@@ -197,18 +200,36 @@ export function createApp() {
     res.status(ok ? 200 : ok === false ? 404 : 500).json({ ok: !!ok });
   });
 
+
+  // SEO redirects: legacy URLs Google still knows about -> their current homes (301).
+  const REDIRECTS = {
+    '/home-cleaning': '/home-cleaning-naperville-il',
+    '/deep-cleaning': '/deep-cleaning-naperville-il',
+    '/office-cleaning': '/office-cleaning-naperville-il',
+  };
+  app.use((req, res, next) => {
+    const target = REDIRECTS[req.path] || REDIRECTS[req.path.replace(/\/$/, '')];
+    if (target) return res.redirect(301, target);
+    return next();
+  });
+
   app.get('/', (_req, res) => res.sendFile(path.join(root, 'index.html'), { maxAge: '5m' }));
   for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'google1806e1fc32fb7971.html']) {
     app.get('/' + f, (_req, res) => res.sendFile(path.join(root, f)));
   }
   // dedicated service pages: /airbnb-cleaning-naperville-il -> pages/airbnb-cleaning-naperville-il.html
   app.get('/:slug', (req, res, next) => {
-    if (!/^[a-z0-9-]+$/.test(req.params.slug)) return next();
+    if (!/^[a-z0-9_-]+$/.test(req.params.slug)) return next();
     const file = path.join(root, 'pages', req.params.slug + '.html');
     if (!fs.existsSync(file)) return next();
     res.sendFile(file);
   });
   app.use('/img', express.static(path.join(root, 'img'), { maxAge: '30d' }));
+  // branded 404 for unknown routes (API keeps a JSON 404)
+  app.use((req, res) => {
+    if (req.path.startsWith('/api/')) return res.status(404).json({ ok: false, error: 'not_found' });
+    return res.status(404).sendFile(path.join(root, '404.html'));
+  });
   return app;
 }
 
