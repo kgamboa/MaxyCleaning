@@ -121,7 +121,8 @@ export function createApp() {
     try {
       const r = await notifyAll(lead, row.id);
       await setNotifyStatus(row.id, r);
-      if (r.error) console.error(`lead ${row.id} notify issues:`, r.error);
+      if (r.email !== 'sent') console.error(`lead ${row.id} email notification not sent (status: ${r.email})${r.error ? `: ${r.error}` : ''}`);
+      else if (r.error) console.error(`lead ${row.id} notify issues:`, r.error);
     } catch (e) {
       console.error(`lead ${row.id} notify crashed`, e);
     }
@@ -165,7 +166,9 @@ export function createApp() {
       return res.status(500).json({ ok: false, error: 'db' });
     }
     res.status(201).json({ ok: true });
-    await notifyNewReview(review, row.id);
+    // notify after responding; a mail failure never blocks the submission
+    const notifyStatus = await notifyNewReview(review, row.id);
+    if (notifyStatus !== 'sent') console.error(`review ${row.id} email notification not sent (status: ${notifyStatus})`);
   });
 
   // ---- admin panel (password in ADMIN_PASSWORD env var) ----
